@@ -15,17 +15,17 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf8f4;--fg:#1a1a1a;--muted:#7a7a7a;--accent:#4f46e5;--accent-light:#818cf8;--surface:#fff;--border:rgba(0,0,0,0.08);--radius:16px}
+:root{--bg:#f5f0e6;--fg:#2d2a24;--muted:#8a7f72;--accent:#b8694e;--accent-light:#d4956e;--surface:#faf6ef;--border:rgba(45,42,36,0.1);--radius:16px;--sage:#6b8f71;--terracotta:#b8694e;--clay:#9c7c5c;--olive:#5c6b4f}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;font-size:15px;line-height:1.65}
-::selection{background:var(--accent);color:#fff}
+::selection{background:var(--terracotta);color:#fff}
 h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background:rgba(250,248,244,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:transform 0.3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background:rgba(245,240,230,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:transform 0.3s}
 .nav-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .nav-name{font-family:'Instrument Serif',serif;font-size:20px}
 .nav-links{display:flex;gap:32px;align-items:center}
@@ -42,7 +42,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 
 /* HERO */
 .hero{padding:180px 28px 100px;position:relative}
-.hero-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:#e8e6ff;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.03em;margin-bottom:28px}
+.hero-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(184,105,78,0.1);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.03em;margin-bottom:28px}
 .hero-label .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 .hero h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.08;margin-bottom:24px;max-width:720px;letter-spacing:-0.02em}
@@ -100,17 +100,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 /* PROJECT CARDS */
 .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all 0.3s cubic-bezier(0.16,1,0.3,1)}
-.project-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.08);border-color:rgba(79,70,229,0.2)}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.06);border-color:rgba(184,105,78,0.2)}
 .pc-visual{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pc-visual.coral-bg{background:linear-gradient(135deg,#fef2f2,#fee2e2)}
-.pc-visual.teal-bg{background:linear-gradient(135deg,#f0fdfa,#ccfbf1)}
-.pc-visual.purple-bg{background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
-.pc-visual.indigo-bg{background:linear-gradient(135deg,#eef2ff,#e8e6ff)}
+.pc-visual.coral-bg{background:linear-gradient(135deg,#faf0ea,#f0ddd0)}
+.pc-visual.teal-bg{background:linear-gradient(135deg,#eef4ef,#dce8dd)}
+.pc-visual.purple-bg{background:linear-gradient(135deg,#f0ece6,#e6ddd4)}
+.pc-visual.indigo-bg{background:linear-gradient(135deg,#eef0ea,#dfe4d8)}
 .app-mockup{width:100px;height:100px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 8px 32px rgba(0,0,0,0.1),0 2px 8px rgba(0,0,0,0.06);position:relative;z-index:2}
-.app-mockup.coral-app{background:linear-gradient(145deg,#ef4444,#dc2626)}
-.app-mockup.teal-app{background:linear-gradient(145deg,#14b8a6,#0d9488)}
-.app-mockup.purple-app{background:linear-gradient(145deg,#8b5cf6,#7c3aed)}
-.app-mockup.indigo-app{background:linear-gradient(145deg,#6366f1,#4f46e5)}
+.app-mockup.coral-app{background:linear-gradient(145deg,#c0785c,#a86548)}
+.app-mockup.teal-app{background:linear-gradient(145deg,#6b8f71,#5a7d60)}
+.app-mockup.purple-app{background:linear-gradient(145deg,#9c7c5c,#8a6a4a)}
+.app-mockup.indigo-app{background:linear-gradient(145deg,#5c6b4f,#4a5940)}
 .app-name-label{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:0.04em;color:var(--fg);opacity:0.5;white-space:nowrap}
 .phone-frame{width:140px;height:260px;border-radius:24px;background:#fff;border:2px solid #e5e7eb;box-shadow:0 8px 32px rgba(0,0,0,0.1);position:relative;overflow:hidden;z-index:2}
 .phone-notch{width:60px;height:6px;border-radius:3px;background:#e5e7eb;position:absolute;top:8px;left:50%;transform:translateX(-50%)}
@@ -127,7 +127,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .ph-btn{height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;margin-top:auto}
 .pc-top{padding:36px 32px 28px}
 .pc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
-.pc-tag.coral{color:#ef4444}.pc-tag.teal{color:#0d9488}.pc-tag.purple{color:var(--accent)}
+.pc-tag.coral{color:var(--terracotta)}.pc-tag.teal{color:var(--sage)}.pc-tag.purple{color:var(--clay)}
 .pc-title{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.2;margin-bottom:10px}
 .pc-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px}
 .pc-link{font-size:13px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;transition:gap 0.2s}
@@ -140,7 +140,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 /* EXPERIENCE */
 .exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .exp-row{display:grid;grid-template-columns:200px 1fr;background:var(--surface);padding:0;transition:background 0.2s;cursor:pointer}
-.exp-row:hover{background:rgba(79,70,229,0.02)}
+.exp-row:hover{background:rgba(184,105,78,0.03)}
 .exp-left{padding:32px;border-right:1px solid var(--border)}
 .exp-right{padding:32px}
 .exp-year{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px}
@@ -265,14 +265,14 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <div class="section-sub reveal">This is ApplyBright — from the initial observation to a working prototype. The same process drives every project below.</div>
 
     <div class="case-study reveal">
-      <div style="height:200px;background:linear-gradient(135deg,#eef2ff,#e0e7ff);display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
+      <div style="height:200px;background:linear-gradient(135deg,#f0ece6,#e6ddd4);display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
         <div class="app-mockup indigo-app" style="width:80px;height:80px;border-radius:20px;font-size:32px">🎯</div>
         <div style="z-index:2">
           <div style="font-family:'Instrument Serif',serif;font-size:28px;color:var(--fg)">ApplyBright</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px">AI-Powered Career Coach</div>
         </div>
-        <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;border-radius:50%;background:rgba(79,70,229,0.06)"></div>
-        <div style="position:absolute;left:-30px;top:-30px;width:80px;height:80px;border-radius:50%;background:rgba(79,70,229,0.04)"></div>
+        <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;border-radius:50%;background:rgba(184,105,78,0.06)"></div>
+        <div style="position:absolute;left:-30px;top:-30px;width:80px;height:80px;border-radius:50%;background:rgba(184,105,78,0.04)"></div>
       </div>
       <div class="cs-header">
         <div class="cs-tag">APPLYBRIGHT — AI CAREER COACH</div>
@@ -328,14 +328,14 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <div class="section-title reveal">What I shipped at Marketeq — with real constraints, real stakeholders, and real users.</div>
     <div class="section-sub reveal">Side projects show initiative. Real work shows how you operate under pressure.</div>
     <div class="case-study reveal">
-      <div style="height:200px;background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
-        <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(145deg,#3b82f6,#2563eb);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 32px rgba(0,0,0,0.3)">🌐</div>
+      <div style="height:200px;background:linear-gradient(135deg,#2d2a24,#3d3830);display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
+        <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(145deg,#b8694e,#a05a3e);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 32px rgba(0,0,0,0.3)">🌐</div>
         <div style="z-index:2">
-          <div style="font-family:'Instrument Serif',serif;font-size:28px;color:#fff">Marketeq Digital</div>
-          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px">Global Contractor Marketplace · 30+ Countries</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;color:#f5f0e6">Marketeq Digital</div>
+          <div style="font-size:12px;color:rgba(245,240,230,0.5);margin-top:2px">Global Contractor Marketplace · 30+ Countries</div>
         </div>
-        <div style="position:absolute;right:-20px;bottom:-20px;width:160px;height:160px;border-radius:50%;background:rgba(59,130,246,0.1)"></div>
-        <div style="position:absolute;left:-40px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(59,130,246,0.06)"></div>
+        <div style="position:absolute;right:-20px;bottom:-20px;width:160px;height:160px;border-radius:50%;background:rgba(184,105,78,0.1)"></div>
+        <div style="position:absolute;left:-40px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(184,105,78,0.06)"></div>
       </div>
       <div class="cs-header">
         <div class="cs-tag">MARKETEQ DIGITAL — CONTRACTOR MARKETPLACE (30+ COUNTRIES)</div>
@@ -398,14 +398,14 @@ footer{padding:28px;border-top:1px solid var(--border)}
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <div class="phone-status" style="background:#ef4444">9:41<span>●●●</span></div>
-              <div class="phone-nav" style="background:#ef4444">ZipBasket</div>
-              <div class="phone-body" style="color:#ef4444">
+              <div class="phone-status" style="background:#b8694e">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#b8694e">ZipBasket</div>
+              <div class="phone-body" style="color:#b8694e">
                 <div class="ph-row short accent"></div>
                 <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
                 <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
                 <div class="ph-row"></div>
-                <div class="ph-btn" style="background:#ef4444">Order Now</div>
+                <div class="ph-btn" style="background:#b8694e">Order Now</div>
               </div>
             </div>
           </div>
@@ -428,14 +428,14 @@ footer{padding:28px;border-top:1px solid var(--border)}
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <div class="phone-status" style="background:#0d9488">9:41<span>●●●</span></div>
-              <div class="phone-nav" style="background:#0d9488">ClearLedger</div>
-              <div class="phone-body" style="color:#0d9488">
-                <div style="text-align:center;padding:6px 0"><div style="font-size:18px;font-weight:800;color:#0d9488">$2,840</div><div style="font-size:6px;color:#999;margin-top:1px">You're on track</div></div>
+              <div class="phone-status" style="background:#6b8f71">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#6b8f71">ClearLedger</div>
+              <div class="phone-body" style="color:#6b8f71">
+                <div style="text-align:center;padding:6px 0"><div style="font-size:18px;font-weight:800;color:#6b8f71">$2,840</div><div style="font-size:6px;color:#999;margin-top:1px">You're on track</div></div>
                 <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
                 <div class="ph-row"></div>
                 <div class="ph-row short"></div>
-                <div class="ph-btn" style="background:#0d9488">View Details</div>
+                <div class="ph-btn" style="background:#6b8f71">View Details</div>
               </div>
             </div>
           </div>
@@ -458,14 +458,14 @@ footer{padding:28px;border-top:1px solid var(--border)}
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <div class="phone-status" style="background:#7c3aed">9:41<span>●●●</span></div>
-              <div class="phone-nav" style="background:#7c3aed">VitalMind</div>
-              <div class="phone-body" style="color:#7c3aed">
+              <div class="phone-status" style="background:#9c7c5c">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#9c7c5c">VitalMind</div>
+              <div class="phone-body" style="color:#9c7c5c">
                 <div style="text-align:center;padding:4px 0;font-size:7px;color:#999">How are you feeling?</div>
                 <div style="display:flex;justify-content:center;gap:6px;padding:4px 0;font-size:16px">😊 😐 😔 😤</div>
                 <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
                 <div class="ph-row"></div>
-                <div class="ph-btn" style="background:#7c3aed">Log Check-In</div>
+                <div class="ph-btn" style="background:#9c7c5c">Log Check-In</div>
               </div>
             </div>
           </div>
@@ -488,13 +488,13 @@ footer{padding:28px;border-top:1px solid var(--border)}
           <div class="phone-frame">
             <div class="phone-notch"></div>
             <div class="phone-screen">
-              <div class="phone-status" style="background:#4f46e5">9:41<span>●●●</span></div>
-              <div class="phone-nav" style="background:#4f46e5">ChipIn</div>
-              <div class="phone-body" style="color:#4f46e5">
-                <div style="text-align:center;padding:4px 0"><div style="font-size:7px;color:#999">Trip Pool</div><div style="font-size:16px;font-weight:800;color:#4f46e5">$1,250</div><div style="font-size:6px;color:#999">4 of 5 contributed</div></div>
+              <div class="phone-status" style="background:#5c6b4f">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#5c6b4f">ChipIn</div>
+              <div class="phone-body" style="color:#5c6b4f">
+                <div style="text-align:center;padding:4px 0"><div style="font-size:7px;color:#999">Trip Pool</div><div style="font-size:16px;font-weight:800;color:#5c6b4f">$1,250</div><div style="font-size:6px;color:#999">4 of 5 contributed</div></div>
                 <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
                 <div class="ph-row short"></div>
-                <div class="ph-btn" style="background:#4f46e5">Pay from Pool</div>
+                <div class="ph-btn" style="background:#5c6b4f">Pay from Pool</div>
               </div>
             </div>
           </div>
