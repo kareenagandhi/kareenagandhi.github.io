@@ -6,7 +6,6 @@
 <title>Kareena Gandhi | Early Product Manager</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ═══════════ DESIGN TOKENS ═══════════ */
 :root {
   --ink: #15171c;
   --paper: #f3f0e8;
@@ -17,484 +16,385 @@
   --border-light: rgba(243,240,232,0.28);
   --border-dark: rgba(21,23,28,0.12);
 }
-
-/* ═══════════ RESET & BASE ═══════════ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-
 body {
   font-family: 'Figtree', ui-sans-serif, sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  overflow-x: hidden;
-  line-height: 1.6;
+  background: var(--paper); color: var(--ink);
+  overflow-x: hidden; line-height: 1.6;
 }
-
 ::selection { background: var(--accent); color: var(--ink); }
-
 h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', ui-sans-serif, sans-serif; }
-
 a { color: inherit; text-decoration: none; }
-
 .max-w { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
-/* ═══════════ NAV ═══════════ */
+/* CURSOR GLOW */
+.cursor-glow {
+  position: fixed; width: 600px; height: 600px;
+  border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, rgba(153,163,255,0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%); transition: opacity 0.3s; opacity: 0;
+}
+.cursor-glow.active { opacity: 1; }
+
+/* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 16px 32px;
   display: flex; justify-content: space-between; align-items: center;
-  background: rgba(21,23,28,0.9);
-  backdrop-filter: blur(16px);
-  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  background: rgba(21,23,28,0.9); backdrop-filter: blur(16px);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
 }
+nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
 .nav-name {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 700; font-size: 15px; color: var(--paper);
-  text-decoration: none;
+  font-weight: 700; font-size: 15px; color: var(--paper); text-decoration: none;
 }
 .nav-menu-btn {
   background: transparent; border: 1px solid var(--border-light);
   color: var(--paper); padding: 8px 20px; border-radius: 999px;
   font-family: 'Figtree', sans-serif; font-size: 14px; cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.2s;
 }
-.nav-menu-btn:hover { background: rgba(243,240,232,0.08); }
-
-/* Nav overlay */
+.nav-menu-btn:hover { background: rgba(243,240,232,0.08); transform: scale(1.05); }
 .nav-overlay {
   position: fixed; inset: 0; z-index: 99;
   background: var(--ink); opacity: 0; pointer-events: none;
-  transition: opacity 0.4s;
+  transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1);
   display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem;
 }
 .nav-overlay.open { opacity: 1; pointer-events: all; }
 .nav-overlay a {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 2rem; font-weight: 700; color: var(--paper);
-  transition: color 0.2s;
+  font-size: 2.5rem; font-weight: 700; color: var(--paper);
+  transition: color 0.2s, transform 0.3s, letter-spacing 0.3s;
+  opacity: 0; transform: translateY(30px);
 }
-.nav-overlay a:hover { color: var(--accent); }
+.nav-overlay.open a { opacity: 1; transform: translateY(0); }
+.nav-overlay a:nth-child(2) { transition-delay: 0.05s; }
+.nav-overlay a:nth-child(3) { transition-delay: 0.1s; }
+.nav-overlay a:nth-child(4) { transition-delay: 0.15s; }
+.nav-overlay a:nth-child(5) { transition-delay: 0.2s; }
+.nav-overlay a:nth-child(6) { transition-delay: 0.25s; }
+.nav-overlay a:hover { color: var(--accent); letter-spacing: 4px; }
 .nav-close {
   position: absolute; top: 20px; right: 32px;
   background: none; border: 1px solid var(--border-light);
   color: var(--paper); padding: 8px 20px; border-radius: 999px;
   font-family: 'Figtree', sans-serif; font-size: 14px; cursor: pointer;
+  transition: transform 0.3s;
 }
+.nav-close:hover { transform: rotate(90deg); }
 
-/* ═══════════ HERO (dark) ═══════════ */
+/* HERO */
 .hero {
   background: var(--ink); color: var(--paper);
   padding: 160px 32px 80px; position: relative; overflow: hidden;
 }
-.hero-subtitle {
-  font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 8px;
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(153,163,255,0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(220,215,255,0.04) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(153,163,255,0.03) 0%, transparent 50%);
+  animation: heroGradient 15s ease-in-out infinite;
 }
+@keyframes heroGradient {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -2%) rotate(1deg); }
+  66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+}
+.hero-subtitle { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 8px; position: relative; }
 .hero-name {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 700;
-  color: var(--accent); margin-bottom: 16px;
+  margin-bottom: 16px; position: relative;
+  background: linear-gradient(135deg, var(--accent), var(--lilac), var(--accent));
+  background-size: 200% 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; animation: nameGradient 4s ease-in-out infinite;
+}
+@keyframes nameGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 .hero h1 {
   font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700;
-  line-height: 1.08; margin-bottom: 24px; max-width: 700px;
+  line-height: 1.08; margin-bottom: 24px; max-width: 700px; position: relative;
 }
-.hero-desc {
-  font-size: 16px; color: var(--muted); max-width: 560px;
-  line-height: 1.65; margin-bottom: 12px;
-}
-.hero-thought {
-  font-size: 14px; color: rgba(180,183,194,0.6); max-width: 500px;
-  line-height: 1.6; margin-bottom: 32px;
-}
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+#heroTyping { border-right: 2px solid var(--accent); padding-right: 2px; animation: blink 1s step-end infinite; }
+@keyframes blink { 0%, 100% { border-color: var(--accent); } 50% { border-color: transparent; } }
+.hero-desc { font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.65; margin-bottom: 12px; position: relative; }
+.hero-thought { font-size: 14px; color: rgba(180,183,194,0.6); max-width: 500px; line-height: 1.6; margin-bottom: 32px; position: relative; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; position: relative; }
 
-/* Buttons */
+/* BUTTONS */
 .btn-pill {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 24px; border-radius: 999px;
   font-family: 'Figtree', sans-serif; font-size: 14px; font-weight: 500;
   border: 1px solid var(--border-light); color: var(--paper);
-  background: transparent; cursor: pointer; transition: all 0.2s;
-  text-decoration: none;
+  background: transparent; cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  text-decoration: none; position: relative; overflow: hidden;
 }
-.btn-pill:hover { background: rgba(243,240,232,0.06); }
-.btn-pill-dark {
-  border-color: var(--border-dark); color: var(--ink);
+.btn-pill::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(153,163,255,0.15), transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
 }
-.btn-pill-dark:hover { background: rgba(21,23,28,0.05); }
-.btn-pill-fill {
-  background: var(--accent); border-color: var(--accent); color: var(--ink);
-}
-.btn-pill-fill:hover { opacity: 0.9; }
+.btn-pill:hover::before { opacity: 1; }
+.btn-pill:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(153,163,255,0.15); }
+.btn-pill-dark { border-color: var(--border-dark); color: var(--ink); }
+.btn-pill-dark:hover { background: rgba(21,23,28,0.05); box-shadow: 0 4px 20px rgba(21,23,28,0.08); }
+.btn-pill-fill { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn-pill-fill:hover { box-shadow: 0 4px 25px rgba(153,163,255,0.4); }
 
-.preview-link {
-  font-size: 13px; color: var(--muted); text-decoration: underline;
-  text-underline-offset: 3px; transition: color 0.2s;
-}
-.preview-link:hover { color: var(--paper); }
-
-/* ═══════════ PULL A THREAD (inside hero) ═══════════ */
+/* THREAD CARD */
 .thread-card {
   background: var(--paper); color: var(--ink); border-radius: 16px;
   padding: 28px; margin-top: 48px; max-width: 560px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3); position: relative;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
 }
-.thread-card h3 {
-  font-size: 20px; font-weight: 700; margin-bottom: 8px;
-}
-.thread-card .thread-sub {
-  font-size: 14px; color: rgba(21,23,28,0.5); margin-bottom: 16px;
-}
+.thread-card:hover { transform: translateY(-4px); box-shadow: 0 16px 60px rgba(0,0,0,0.4); }
+.thread-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.thread-card .thread-sub { font-size: 14px; color: rgba(21,23,28,0.5); margin-bottom: 16px; }
 .thread-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .thread-chip {
   padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500;
   border: 1px solid rgba(21,23,28,0.15); background: transparent;
-  cursor: pointer; transition: all 0.2s; color: var(--ink);
+  cursor: pointer; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); color: var(--ink);
 }
 .thread-chip:hover, .thread-chip.active {
-  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  background: var(--ink); color: var(--paper); border-color: var(--ink); transform: scale(1.05);
 }
 .thread-step {
   padding: 8px 0; opacity: 0; max-height: 0; overflow: hidden;
-  transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1), max-height 0.4s cubic-bezier(0.16,1,0.3,1);
+  transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1), max-height 0.5s cubic-bezier(0.16,1,0.3,1);
 }
 .thread-step.active { opacity: 1; max-height: 200px; }
-.thread-step-label {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px;
-}
-.thread-step-label .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.thread-step-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.thread-step-label .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: dotPulse 2s ease-in-out infinite; }
+@keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.6; } }
 .thread-step p { font-size: 15px; font-weight: 500; line-height: 1.5; }
 .thread-next {
   margin-top: 24px; display: inline-flex; align-items: center; gap: 6px;
   background: var(--accent); color: var(--ink); border: none;
   padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
-  cursor: pointer; font-family: 'Figtree', sans-serif; transition: opacity 0.2s;
+  cursor: pointer; font-family: 'Figtree', sans-serif;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
 }
-.thread-next:hover { opacity: 0.85; }
+.thread-next:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(153,163,255,0.3); }
 
-/* ═══════════ STATS BAR ═══════════ */
-.stats-bar {
-  background: var(--ink); color: var(--paper);
-  border-top: 1px solid rgba(243,240,232,0.06);
-  padding: 32px;
-}
-.stats-grid {
-  max-width: 960px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
-}
-.stat-label {
-  font-size: 12px; font-weight: 500; color: var(--muted);
-  margin-bottom: 6px;
-}
-.stat-value {
-  font-size: 15px; font-weight: 600; line-height: 1.4;
-}
-@media (max-width: 700px) {
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-}
+/* STATS BAR */
+.stats-bar { background: var(--ink); color: var(--paper); border-top: 1px solid rgba(243,240,232,0.06); padding: 32px; }
+.stats-grid { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat-item { position: relative; padding: 16px; border-radius: 12px; transition: background 0.3s, transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+.stat-item:hover { background: rgba(243,240,232,0.04); transform: translateY(-2px); }
+.stat-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 15px; font-weight: 600; line-height: 1.4; }
+@media (max-width: 700px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
 
-/* ═══════════ ABOUT (paper bg) ═══════════ */
+/* SECTIONS */
 .section-paper { background: var(--paper); color: var(--ink); padding: 96px 32px; }
 .section-paper-2 { background: var(--paper-2); color: var(--ink); padding: 96px 32px; }
 .section-dark { background: var(--ink); color: var(--paper); padding: 96px 32px; }
 .section-lilac { background: var(--lilac); color: var(--ink); padding: 96px 32px; }
-
-.h-section {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700;
-  line-height: 1.15; margin-bottom: 20px;
-}
-.section-desc {
-  font-size: 16px; line-height: 1.7; max-width: 640px; margin-bottom: 48px;
-}
+.h-section { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+.section-desc { font-size: 16px; line-height: 1.7; max-width: 640px; margin-bottom: 48px; }
 .section-desc-muted { color: rgba(21,23,28,0.55); }
-.section-desc-light { color: var(--muted); }
+.about-text { font-size: 16px; line-height: 1.75; max-width: 680px; margin-bottom: 24px; }
 
-/* About */
-.about-text {
-  font-size: 16px; line-height: 1.75; max-width: 680px; margin-bottom: 24px;
-}
-.about-resume { margin-top: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+/* SECTION DIVIDER */
+.section-divider { width: 60px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 24px; transform: scaleX(0); transform-origin: left; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.section-divider.visible { transform: scaleX(1); }
 
-/* ═══════════ APPROACH ═══════════ */
-.approach-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 18px; font-weight: 700; margin-bottom: 20px; margin-top: 48px;
-}
+/* APPROACH */
+.approach-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; margin-top: 48px; }
 .approach-list { display: flex; flex-direction: column; }
 .approach-item {
   display: flex; gap: 16px; padding: 18px 0;
   border-bottom: 1px solid rgba(21,23,28,0.08);
-  cursor: pointer; transition: padding-left 0.3s cubic-bezier(0.16,1,0.3,1);
+  cursor: pointer; transition: padding-left 0.4s cubic-bezier(0.16,1,0.3,1), background 0.3s;
 }
-.approach-item:hover { padding-left: 8px; }
+.approach-item:hover { padding-left: 12px; background: rgba(21,23,28,0.02); }
 .approach-item:first-child { border-top: 1px solid rgba(21,23,28,0.08); }
-.approach-num {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 16px; font-weight: 600; color: var(--accent);
-  min-width: 20px;
-}
+.approach-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 600; color: var(--accent); min-width: 20px; transition: transform 0.3s; }
+.approach-item:hover .approach-num { transform: scale(1.2); }
 .approach-label { font-size: 15px; font-weight: 500; }
-.approach-detail {
-  font-size: 14px; color: rgba(21,23,28,0.5);
-  max-height: 0; overflow: hidden; transition: max-height 0.3s, margin 0.3s;
-  line-height: 1.6;
-}
+.approach-detail { font-size: 14px; color: rgba(21,23,28,0.5); max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), margin 0.3s; line-height: 1.6; }
 .approach-item.open .approach-detail { max-height: 100px; margin-top: 8px; }
 
-/* ═══════════ EXPERIENCE (paper-2 bg) ═══════════ */
+/* EXPERIENCE */
 .experience-timeline { position: relative; padding-left: 24px; }
-.experience-timeline::before {
-  content: ''; position: absolute; left: 4px; top: 0; bottom: 0;
-  width: 1px; background: rgba(21,23,28,0.12);
-}
-.exp-entry {
-  position: relative; padding-bottom: 20px; cursor: pointer;
-  padding-left: 0; transition: padding-left 0.3s cubic-bezier(0.16,1,0.3,1);
-}
+.experience-timeline::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 1px; background: rgba(21,23,28,0.12); }
+.experience-timeline::after { content: ''; position: absolute; left: 4px; top: 0; width: 1px; height: 0; background: var(--accent); transition: height 1s cubic-bezier(0.16,1,0.3,1); }
+.experience-timeline.animate::after { height: 100%; }
+.exp-entry { position: relative; padding-bottom: 20px; cursor: pointer; padding-left: 0; transition: padding-left 0.4s cubic-bezier(0.16,1,0.3,1); }
 .exp-entry:hover { padding-left: 16px; }
-.exp-dot {
-  position: absolute; left: -24px; top: 4px;
-  width: 10px; height: 10px; border-radius: 50%;
-  background: rgba(21,23,28,0.2); border: 2px solid var(--paper-2);
-  transition: background 0.2s;
-}
-.exp-entry.active .exp-dot { background: var(--accent); }
-.exp-company {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 15px; font-weight: 700;
-}
+.exp-dot { position: absolute; left: -24px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: rgba(21,23,28,0.2); border: 2px solid var(--paper-2); transition: background 0.3s, transform 0.3s, box-shadow 0.3s; }
+.exp-entry:hover .exp-dot { transform: scale(1.3); }
+.exp-entry.active .exp-dot { background: var(--accent); box-shadow: 0 0 12px rgba(153,163,255,0.4); }
+.exp-company { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; }
 .exp-dates { font-size: 13px; color: rgba(21,23,28,0.45); margin-top: 2px; }
-
-/* Expanded detail */
 .exp-detail {
   background: var(--paper); border-radius: 16px; padding: 28px;
   margin-top: 24px; margin-left: -24px;
   box-shadow: 0 2px 20px rgba(0,0,0,0.04);
-  opacity: 0; max-height: 0; overflow: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1), max-height 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  opacity: 0; max-height: 0; overflow: hidden; transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1), max-height 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s;
 }
-.exp-detail.show { opacity: 1; max-height: 600px; transform: translateY(0); }
-.exp-detail-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 22px; font-weight: 700; margin-bottom: 4px;
-}
+.exp-detail.show { opacity: 1; max-height: 600px; transform: translateY(0); box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+.exp-detail-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
 .exp-detail-meta { font-size: 14px; color: rgba(21,23,28,0.5); margin-bottom: 16px; }
 .exp-detail-heading { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
 .exp-detail-list { list-style: disc; padding-left: 20px; margin-bottom: 16px; }
-.exp-detail-list li { font-size: 14px; line-height: 1.65; margin-bottom: 4px; }
+.exp-detail-list li { font-size: 14px; line-height: 1.65; margin-bottom: 4px; opacity: 0; transform: translateX(-10px); transition: opacity 0.4s, transform 0.4s; }
+.exp-detail.show li { opacity: 1; transform: translateX(0); }
+.exp-detail.show li:nth-child(1) { transition-delay: 0.1s; }
+.exp-detail.show li:nth-child(2) { transition-delay: 0.2s; }
+.exp-detail.show li:nth-child(3) { transition-delay: 0.3s; }
 .exp-skill-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.exp-skill-chip {
-  padding: 5px 13px; border-radius: 999px; font-size: 13px;
-  border: 1px solid rgba(21,23,28,0.12); background: transparent;
-  transition: background 0.2s;
-}
-.exp-skill-chip:hover { background: var(--paper-2); }
+.exp-skill-chip { padding: 5px 13px; border-radius: 999px; font-size: 13px; border: 1px solid rgba(21,23,28,0.12); background: transparent; transition: all 0.3s cubic-bezier(0.16,1,0.3,1); }
+.exp-skill-chip:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
 
-/* ═══════════ SELECTED WORK (paper bg) ═══════════ */
+/* WORK CARDS */
 .work-cards { display: flex; flex-direction: column; gap: 24px; }
 .work-card {
   background: var(--ink); color: var(--paper); border-radius: 16px;
-  padding: 36px; position: relative; overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
-  cursor: pointer;
+  padding: 36px; position: relative; overflow: hidden; cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s;
+  transform-style: preserve-3d;
 }
-.work-card:hover { transform: scale(1.03) rotate(-1deg); }
-.work-card-category {
-  font-size: 13px; font-weight: 500; color: var(--accent); margin-bottom: 16px;
+.work-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.work-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 55%, transparent 60%);
+  transform: translateX(-100%); transition: transform 0.6s;
 }
-.work-card h3 {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700;
-  margin-bottom: 12px; line-height: 1.2;
-}
-.work-card p {
-  font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 20px;
-  max-width: 520px;
-}
+.work-card:hover::after { transform: translateX(100%); }
+.work-card-category { font-size: 13px; font-weight: 500; color: var(--accent); margin-bottom: 16px; position: relative; }
+.work-card h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 700; margin-bottom: 12px; line-height: 1.2; position: relative; }
+.work-card p { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; max-width: 520px; position: relative; }
 .work-card-btn {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 10px 20px; border-radius: 999px;
   border: 1px solid var(--border-light); color: var(--paper);
-  font-size: 14px; font-weight: 500; transition: all 0.2s;
-  background: transparent; cursor: pointer;
-  text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  background: transparent; cursor: pointer; text-decoration: none; position: relative;
 }
-.work-card-btn:hover { background: rgba(243,240,232,0.08); }
-
-/* Inner preview card */
+.work-card-btn:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); transform: translateX(4px); }
 .work-inner-card {
   background: rgba(243,240,232,0.06); border-radius: 12px;
   padding: 20px; margin-top: 20px; max-width: 400px;
-  opacity: 0.7; transition: opacity 0.3s;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
 }
-.work-card:hover .work-inner-card { opacity: 1; }
-.work-inner-label {
-  font-size: 12px; color: rgba(243,240,232,0.4); margin-bottom: 4px;
-}
+.work-card:hover .work-inner-card { opacity: 1; transform: translateY(0); }
+.work-inner-label { font-size: 12px; color: rgba(243,240,232,0.4); margin-bottom: 4px; }
 .work-inner-text { font-size: 14px; font-weight: 500; line-height: 1.5; }
-.work-inner-metric {
-  font-size: 13px; color: var(--accent); margin-top: 8px;
-}
+.work-inner-metric { font-size: 13px; color: var(--accent); margin-top: 8px; }
 
-/* ═══════════ PRODUCT TEARDOWNS (lilac bg) ═══════════ */
+/* TEARDOWNS */
 .teardown-list { display: flex; flex-direction: column; }
-.teardown-item {
-  padding: 24px 0;
-  border-bottom: 1px solid rgba(21,23,28,0.1);
-}
+.teardown-item { padding: 24px 0; border-bottom: 1px solid rgba(21,23,28,0.1); transition: padding-left 0.4s cubic-bezier(0.16,1,0.3,1); cursor: pointer; }
 .teardown-item:first-child { border-top: 1px solid rgba(21,23,28,0.1); }
-.teardown-item h3 {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 20px; font-weight: 700; margin-bottom: 4px;
-}
-.teardown-tech {
-  font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 8px;
-}
-.teardown-desc {
-  font-size: 14px; line-height: 1.65; max-width: 600px;
-}
-.teardown-link {
-  display: inline-block; margin-top: 12px;
-  font-size: 14px; font-weight: 500; text-decoration: none;
-  text-underline-offset: 3px; transition: all 0.2s;
-}
-.teardown-item:hover .teardown-link { text-decoration: underline; }
-.teardown-item {
-  transition: padding-left 0.3s cubic-bezier(0.16,1,0.3,1); cursor: pointer;
-}
-.teardown-item:hover { padding-left: 8px; }
-
-/* ═══════════ ALSO BUILT (lilac continues) ═══════════ */
-.also-built-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 18px; font-weight: 700; margin-top: 56px; margin-bottom: 20px;
-}
-.also-item {
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(21,23,28,0.1);
-}
+.teardown-item:hover { padding-left: 16px; }
+.teardown-item h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; transition: color 0.3s; }
+.teardown-item:hover h3 { color: var(--accent); }
+.teardown-desc { font-size: 14px; line-height: 1.65; max-width: 600px; }
+.teardown-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 12px; font-size: 14px; font-weight: 500; transition: all 0.3s; }
+.teardown-item:hover .teardown-link { text-decoration: underline; color: var(--accent); }
+.also-built-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; margin-top: 56px; margin-bottom: 20px; }
+.also-item { padding: 20px 0; border-bottom: 1px solid rgba(21,23,28,0.1); transition: padding-left 0.4s cubic-bezier(0.16,1,0.3,1); cursor: default; }
 .also-item:first-child { border-top: 1px solid rgba(21,23,28,0.1); }
-.also-item h3 {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 17px; font-weight: 700;
-}
-.also-item .also-tech {
-  font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 4px;
-}
+.also-item:hover { padding-left: 16px; }
+.also-item h3 { font-size: 17px; font-weight: 700; transition: color 0.3s; }
+.also-item:hover h3 { color: var(--accent); }
+.also-item .also-tech { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 4px; }
 .also-item p { font-size: 14px; line-height: 1.6; }
-.also-item {
-  transition: padding-left 0.3s cubic-bezier(0.16,1,0.3,1); cursor: default;
-}
-.also-item:hover { padding-left: 8px; }
 .also-gh {
-  display: inline-block; margin-top: 12px;
-  font-size: 14px; font-weight: 500; text-decoration: underline;
-  text-underline-offset: 3px; transition: opacity 0.2s;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px; padding: 8px 20px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; border: 1px solid rgba(21,23,28,0.15);
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
 }
-.also-gh:hover { opacity: 0.7; }
+.also-gh:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
 
-/* ═══════════ SKILLS (paper bg) ═══════════ */
+/* SKILLS */
 .skills-groups { display: flex; flex-direction: column; gap: 32px; }
-.skills-group h4 {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 16px; font-weight: 700; margin-bottom: 12px;
-}
+.skills-group h4 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
 .skills-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill-chip {
   padding: 6px 16px; border-radius: 999px; font-size: 14px;
   border: 1px solid rgba(21,23,28,0.12); background: transparent;
-  transition: background 0.2s, transform 0.2s;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1); cursor: default;
 }
-.skill-chip:hover { background: var(--paper-2); transform: translateY(-1px); }
-.cert-line {
-  margin-top: 32px; font-size: 14px;
-}
+.skill-chip:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateY(-3px) scale(1.05); box-shadow: 0 4px 15px rgba(21,23,28,0.15); }
+.cert-line { margin-top: 32px; font-size: 14px; }
 .cert-line strong { font-weight: 700; }
 
-/* ═══════════ CONTACT (dark bg) ═══════════ */
-.contact-section {
-  background: var(--ink); color: var(--paper); padding: 112px 32px;
-}
-.contact-heading {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 700;
-  line-height: 1.15; margin-bottom: 40px;
-}
-.contact-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-.contact-email {
-  font-size: 18px; font-weight: 500; color: var(--accent);
-  text-decoration: underline; text-underline-offset: 4px;
-  display: block; margin-bottom: 28px;
-}
-.contact-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+/* CONTACT */
+.contact-section { background: var(--ink); color: var(--paper); padding: 112px 32px; position: relative; overflow: hidden; }
+.contact-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 70%, rgba(153,163,255,0.06) 0%, transparent 60%); animation: heroGradient 12s ease-in-out infinite; }
+.contact-heading { font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 700; line-height: 1.15; margin-bottom: 40px; position: relative; }
+.contact-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; position: relative; }
+.contact-email { font-size: 18px; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; display: inline-block; margin-bottom: 28px; transition: letter-spacing 0.3s; position: relative; }
+.contact-email:hover { letter-spacing: 1px; }
+.contact-btns { display: flex; gap: 12px; flex-wrap: wrap; position: relative; }
 
-/* ═══════════ FOOTER (dark bg) ═══════════ */
-footer {
-  background: var(--ink); color: var(--muted);
-  padding: 32px; border-top: 1px solid rgba(243,240,232,0.06);
-}
-.footer-inner {
-  max-width: 960px; margin: 0 auto;
-}
+/* FOOTER */
+footer { background: var(--ink); color: var(--muted); padding: 32px; border-top: 1px solid rgba(243,240,232,0.06); }
+.footer-inner { max-width: 960px; margin: 0 auto; }
 .footer-copy { font-size: 13px; margin-bottom: 16px; }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-.footer-links a {
-  font-size: 13px; color: var(--muted); transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--paper); }
+.footer-links a { font-size: 13px; color: var(--muted); transition: color 0.3s, transform 0.2s; display: inline-block; }
+.footer-links a:hover { color: var(--paper); transform: translateY(-1px); }
 
-/* ═══════════ HERO ENTRANCE ANIMATION ═══════════ */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.hero-anim { opacity: 0; animation: fadeInUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
-.hero-anim-d1 { animation-delay: 0.1s; }
-.hero-anim-d2 { animation-delay: 0.2s; }
-.hero-anim-d3 { animation-delay: 0.35s; }
-.hero-anim-d4 { animation-delay: 0.5s; }
-.hero-anim-d5 { animation-delay: 0.65s; }
-.hero-anim-d6 { animation-delay: 0.85s; }
+/* ANIMATIONS */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+.hero-anim { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
+.hero-anim-d1 { animation-delay: 0.15s; }
+.hero-anim-d2 { animation-delay: 0.3s; }
+.hero-anim-d3 { animation-delay: 0.5s; }
+.hero-anim-d4 { animation-delay: 0.7s; }
+.hero-anim-d5 { animation-delay: 0.9s; }
+.hero-anim-d6 { animation-delay: 1.1s; }
 
-/* ═══════════ SCROLL REVEAL ═══════════ */
-.reveal {
-  opacity: 0; transform: translateY(24px);
-  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
-}
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-d1 { transition-delay: 0.1s; }
-.reveal-d2 { transition-delay: 0.2s; }
-.reveal-d3 { transition-delay: 0.3s; }
-.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d1 { transition-delay: 0.1s; } .reveal-d2 { transition-delay: 0.2s; } .reveal-d3 { transition-delay: 0.3s; } .reveal-d4 { transition-delay: 0.4s; }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
 
-/* ═══════════ RESPONSIVE ═══════════ */
+/* RESPONSIVE */
 @media (max-width: 600px) {
   nav { padding: 12px 20px; }
   .hero { padding: 120px 20px 60px; }
-  section, .section-paper, .section-paper-2, .section-dark, .section-lilac,
-  .contact-section { padding: 64px 20px; }
+  section, .section-paper, .section-paper-2, .section-dark, .section-lilac, .contact-section { padding: 64px 20px; }
   .stats-bar { padding: 24px 20px; }
   .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-item { padding: 12px 8px; }
   .thread-card { padding: 20px; }
   footer { padding: 24px 20px; }
+  .cursor-glow { display: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- ═══════════ NAV ═══════════ -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
 <nav id="nav">
   <a href="#" class="nav-name">Kareena Gandhi</a>
   <button class="nav-menu-btn" onclick="document.getElementById('navOverlay').classList.add('open')">Menu</button>
 </nav>
-
 <div id="navOverlay" class="nav-overlay">
   <button class="nav-close" onclick="this.parentElement.classList.remove('open')">Close</button>
   <a href="#about" onclick="this.parentElement.classList.remove('open')">About</a>
@@ -504,20 +404,17 @@ footer {
   <a href="#contact" onclick="this.parentElement.classList.remove('open')">Contact</a>
 </div>
 
-<!-- ═══════════ HERO (dark) ═══════════ -->
 <section class="hero">
   <div class="max-w">
     <div class="hero-subtitle hero-anim hero-anim-d1">Early product manager with a strategy and analytics background</div>
     <div class="hero-name hero-anim hero-anim-d2">Kareena Gandhi</div>
-    <h1 class="hero-anim hero-anim-d3">Hi, I'm Kareena.<br>I turn ideas into products people actually use.</h1>
+    <h1 class="hero-anim hero-anim-d3">Hi, I'm Kareena.<br><span id="heroTyping"></span></h1>
     <p class="hero-desc hero-anim hero-anim-d4">Exploring the intersection of product strategy, user behavior, data analytics, and full-stack prototyping.</p>
     <p class="hero-thought hero-anim hero-anim-d4">Thinking about users. Breaking down problems. Building working prototypes.</p>
     <div class="hero-actions hero-anim hero-anim-d5">
       <a href="#work" class="btn-pill">View My Work</a>
       <a href="https://linkedin.com/in/kareenagandhi/" class="btn-pill" target="_blank">LinkedIn</a>
     </div>
-
-    <!-- Pull a Thread -->
     <div class="thread-card hero-anim hero-anim-d6">
       <h3>Pull a thread</h3>
       <p class="thread-sub">Pick something I got curious about, then follow it.</p>
@@ -538,97 +435,49 @@ footer {
         <div class="thread-step-label"><span class="dot"></span> Observation</div>
         <p>Users abandon carts when delivery ETAs are vague. Speed isn't just logistics — it's UX confidence.</p>
       </div>
-      <button class="thread-next" onclick="advanceThread()">Next: user problem</button>
+      <button class="thread-next" onclick="advanceThread()">Next: user problem →</button>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ STATS BAR (dark) ═══════════ -->
 <div class="stats-bar">
   <div class="stats-grid">
-    <div class="reveal">
-      <div class="stat-label">Now</div>
-      <div class="stat-value">Building product prototypes & applying for PM roles</div>
-    </div>
-    <div class="reveal reveal-d1">
-      <div class="stat-label">Experience</div>
-      <div class="stat-value">Marketeq Digital &middot; PHD Media</div>
-    </div>
-    <div class="reveal reveal-d2">
-      <div class="stat-label">Background</div>
-      <div class="stat-value">Product Strategy &middot; Data Analytics &middot; Prototyping</div>
-    </div>
-    <div class="reveal reveal-d3">
-      <div class="stat-label">Looking for</div>
-      <div class="stat-value">PM, Product Engineer, and Analyst roles</div>
-    </div>
+    <div class="stat-item reveal"><div class="stat-label">Now</div><div class="stat-value">Building product prototypes & applying for PM roles</div></div>
+    <div class="stat-item reveal reveal-d1"><div class="stat-label">Experience</div><div class="stat-value">Marketeq Digital · PHD Media</div></div>
+    <div class="stat-item reveal reveal-d2"><div class="stat-label">Background</div><div class="stat-value">Product Strategy · Data Analytics · Prototyping</div></div>
+    <div class="stat-item reveal reveal-d3"><div class="stat-label">Looking for</div><div class="stat-value">PM, Product Engineer, and Analyst roles</div></div>
   </div>
 </div>
 
-<!-- ═══════════ ABOUT (paper bg) ═══════════ -->
 <section id="about" class="section-paper">
   <div class="max-w">
+    <div class="section-divider reveal"></div>
     <h2 class="h-section reveal">I like knowing why<br>something isn't working.</h2>
     <p class="about-text reveal">I studied media analytics and product strategy, and started out turning campaign data into actionable insights. Testing hypotheses and hearing feedback showed me that the interesting question often sits before the data: what should we build, and for whom?</p>
     <p class="about-text reveal">That pulled me towards product. At Marketeq Digital I owned roadmaps, coordinated cross-functional sprints, and built internal dashboards. At PHD Media I analyzed campaigns across channels and translated findings into product recommendations. Now I build full working prototypes — from PRDs and user personas all the way to clickable React apps — because I believe the best way to test an idea is to build it.</p>
     <p class="about-text reveal">I care about what that failure feels like to the person waiting on the solution.</p>
-
     <div class="approach-title reveal">How I approach a problem</div>
     <div class="approach-list">
-      <div class="approach-item open" onclick="toggleApproach(this)">
-        <div class="approach-num">1</div>
-        <div>
-          <div class="approach-label">Find the pain point</div>
-          <div class="approach-detail">User interviews, competitive analysis, and data mining to identify real friction — not assumed problems.</div>
-        </div>
-      </div>
-      <div class="approach-item" onclick="toggleApproach(this)">
-        <div class="approach-num">2</div>
-        <div>
-          <div class="approach-label">Define the journey</div>
-          <div class="approach-detail">Map user flows, create personas, and write detailed PRDs that align engineering, design, and business.</div>
-        </div>
-      </div>
-      <div class="approach-item" onclick="toggleApproach(this)">
-        <div class="approach-num">3</div>
-        <div>
-          <div class="approach-label">Prototype & test</div>
-          <div class="approach-detail">Build working prototypes in React with real interactions — not static mockups. Then test with users and iterate.</div>
-        </div>
-      </div>
-      <div class="approach-item" onclick="toggleApproach(this)">
-        <div class="approach-num">4</div>
-        <div>
-          <div class="approach-label">Measure & refine</div>
-          <div class="approach-detail">Define success metrics, run A/B tests, and use SQL and Python to track impact. Ship what moves the needle.</div>
-        </div>
-      </div>
+      <div class="approach-item open reveal" onclick="toggleApproach(this)"><div class="approach-num">1</div><div><div class="approach-label">Find the pain point</div><div class="approach-detail">User interviews, competitive analysis, and data mining to identify real friction — not assumed problems.</div></div></div>
+      <div class="approach-item reveal" onclick="toggleApproach(this)"><div class="approach-num">2</div><div><div class="approach-label">Define the journey</div><div class="approach-detail">Map user flows, create personas, and write detailed PRDs that align engineering, design, and business.</div></div></div>
+      <div class="approach-item reveal" onclick="toggleApproach(this)"><div class="approach-num">3</div><div><div class="approach-label">Prototype & test</div><div class="approach-detail">Build working prototypes in React with real interactions — not static mockups. Then test with users and iterate.</div></div></div>
+      <div class="approach-item reveal" onclick="toggleApproach(this)"><div class="approach-num">4</div><div><div class="approach-label">Measure & refine</div><div class="approach-detail">Define success metrics, run A/B tests, and use SQL and Python to track impact. Ship what moves the needle.</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ EXPERIENCE (paper-2 bg) ═══════════ -->
 <section id="experience" class="section-paper-2">
   <div class="max-w">
+    <div class="section-divider reveal"></div>
     <h2 class="h-section reveal">Experience</h2>
     <p class="section-desc section-desc-muted reveal">From data analytics to product management — each role sharpened a different lens on building great products.</p>
-
-    <div class="experience-timeline">
-      <div class="exp-entry active" onclick="showExp(this, 'exp-marketeq')">
-        <div class="exp-dot"></div>
-        <div class="exp-company">Marketeq Digital</div>
-        <div class="exp-dates">2026</div>
-      </div>
-      <div class="exp-entry" onclick="showExp(this, 'exp-phd')">
-        <div class="exp-dot"></div>
-        <div class="exp-company">PHD Media</div>
-        <div class="exp-dates">2024 — 2025</div>
-      </div>
+    <div class="experience-timeline" id="expTimeline">
+      <div class="exp-entry active" onclick="showExp(this, 'exp-marketeq')"><div class="exp-dot"></div><div class="exp-company">Marketeq Digital</div><div class="exp-dates">2026</div></div>
+      <div class="exp-entry" onclick="showExp(this, 'exp-phd')"><div class="exp-dot"></div><div class="exp-company">PHD Media</div><div class="exp-dates">2024 — 2025</div></div>
     </div>
-
     <div class="exp-detail show" id="exp-marketeq">
       <div class="exp-detail-title">Product Manager Intern</div>
-      <div class="exp-detail-meta">Marketeq Digital &middot; 2026</div>
+      <div class="exp-detail-meta">Marketeq Digital · 2026</div>
       <div class="exp-detail-heading">Responsibilities</div>
       <ul class="exp-detail-list">
         <li>Led product strategy for digital marketing clients, owning roadmaps and coordinating cross-functional sprints.</li>
@@ -637,18 +486,12 @@ footer {
       </ul>
       <div class="exp-detail-heading">Skills developed</div>
       <div class="exp-skill-chips">
-        <span class="exp-skill-chip">Product strategy</span>
-        <span class="exp-skill-chip">Roadmapping</span>
-        <span class="exp-skill-chip">Data analytics</span>
-        <span class="exp-skill-chip">Stakeholder management</span>
-        <span class="exp-skill-chip">Sprint planning</span>
-        <span class="exp-skill-chip">Competitive analysis</span>
+        <span class="exp-skill-chip">Product strategy</span><span class="exp-skill-chip">Roadmapping</span><span class="exp-skill-chip">Data analytics</span><span class="exp-skill-chip">Stakeholder management</span><span class="exp-skill-chip">Sprint planning</span><span class="exp-skill-chip">Competitive analysis</span>
       </div>
     </div>
-
     <div class="exp-detail" id="exp-phd">
       <div class="exp-detail-title">Project Manager</div>
-      <div class="exp-detail-meta">PHD Media &middot; 2024 — 2025</div>
+      <div class="exp-detail-meta">PHD Media · 2024 — 2025</div>
       <div class="exp-detail-heading">Responsibilities</div>
       <ul class="exp-detail-list">
         <li>Analyzed campaign performance across channels, built data models in Python and SQL, and translated findings into actionable product recommendations.</li>
@@ -657,165 +500,84 @@ footer {
       </ul>
       <div class="exp-detail-heading">Skills developed</div>
       <div class="exp-skill-chips">
-        <span class="exp-skill-chip">SQL & Python</span>
-        <span class="exp-skill-chip">Data analysis</span>
-        <span class="exp-skill-chip">Campaign optimization</span>
-        <span class="exp-skill-chip">Reporting</span>
-        <span class="exp-skill-chip">Budget management</span>
-        <span class="exp-skill-chip">Project coordination</span>
+        <span class="exp-skill-chip">SQL & Python</span><span class="exp-skill-chip">Data analysis</span><span class="exp-skill-chip">Campaign optimization</span><span class="exp-skill-chip">Reporting</span><span class="exp-skill-chip">Budget management</span><span class="exp-skill-chip">Project coordination</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ SELECTED WORK (paper bg) ═══════════ -->
 <section id="work" class="section-paper">
   <div class="max-w">
+    <div class="section-divider reveal"></div>
     <h2 class="h-section reveal">Selected work</h2>
     <p class="section-desc section-desc-muted reveal">Independent product prototypes. They show how I think; each includes a PRD, user personas, and a working clickable prototype I coded myself.</p>
-
     <div class="work-cards">
-      <div class="work-card reveal reveal-d1">
+      <div class="work-card reveal-scale" data-tilt>
         <div class="work-card-category">AI career coaching. Product prototype</div>
         <h3>ApplyBright — AI Career Coach</h3>
         <p>How might new grads get personalized job search guidance instead of generic tips?</p>
-        <a href="https://kareenagandhi.github.io/prototype.html" class="work-card-btn" target="_blank">View prototype &rarr;</a>
-        <div class="work-inner-card">
-          <div class="work-inner-label">The moment</div>
-          <div class="work-inner-text">A fresh grad sends 50 applications with the same resume and hears nothing back.</div>
-          <div class="work-inner-metric">What I'd measure: Time to first interview from app signup</div>
-        </div>
+        <a href="https://kareenagandhi.github.io/prototype.html" class="work-card-btn" target="_blank">View prototype →</a>
+        <div class="work-inner-card"><div class="work-inner-label">The moment</div><div class="work-inner-text">A fresh grad sends 50 applications with the same resume and hears nothing back.</div><div class="work-inner-metric">What I'd measure: Time to first interview from app signup</div></div>
       </div>
-
-      <div class="work-card reveal reveal-d2">
+      <div class="work-card reveal-scale" data-tilt>
         <div class="work-card-category">Quick commerce. Product prototype</div>
         <h3>ZipBasket — 10-Min Grocery Delivery</h3>
         <p>How might someone who needs groceries now get them without the anxiety of vague delivery ETAs?</p>
-        <a href="https://kareenagandhi.github.io/quick-commerce-app.html" class="work-card-btn" target="_blank">View prototype &rarr;</a>
-        <div class="work-inner-card">
-          <div class="work-inner-label">The moment</div>
-          <div class="work-inner-text">A user adds items to cart but abandons when delivery says "45-90 minutes."</div>
-          <div class="work-inner-metric">What I'd measure: Cart-to-checkout completion rate</div>
-        </div>
+        <a href="https://kareenagandhi.github.io/quick-commerce-app.html" class="work-card-btn" target="_blank">View prototype →</a>
+        <div class="work-inner-card"><div class="work-inner-label">The moment</div><div class="work-inner-text">A user adds items to cart but abandons when delivery says "45-90 minutes."</div><div class="work-inner-metric">What I'd measure: Cart-to-checkout completion rate</div></div>
       </div>
-
-      <div class="work-card reveal reveal-d3">
+      <div class="work-card reveal-scale" data-tilt>
         <div class="work-card-category">Personal finance. Product prototype</div>
         <h3>ClearLedger — Finance Dashboard</h3>
         <p>How might someone who avoids their finances get a clear, honest picture without the overwhelm?</p>
-        <a href="https://kareenagandhi.github.io/clearledger.html" class="work-card-btn" target="_blank">View prototype &rarr;</a>
-        <div class="work-inner-card">
-          <div class="work-inner-label">The moment</div>
-          <div class="work-inner-text">A user opens their banking app, sees a low balance, and closes it immediately.</div>
-          <div class="work-inner-metric">What I'd measure: Weekly active opens of the dashboard</div>
-        </div>
+        <a href="https://kareenagandhi.github.io/clearledger.html" class="work-card-btn" target="_blank">View prototype →</a>
+        <div class="work-inner-card"><div class="work-inner-label">The moment</div><div class="work-inner-text">A user opens their banking app, sees a low balance, and closes it immediately.</div><div class="work-inner-metric">What I'd measure: Weekly active opens of the dashboard</div></div>
       </div>
-
-      <div class="work-card reveal reveal-d4">
+      <div class="work-card reveal-scale" data-tilt>
         <div class="work-card-category">Mental wellness. Product prototype</div>
         <h3>VitalMind — Wellness App</h3>
         <p>How might daily emotional check-ins become a habit instead of another forgotten app?</p>
-        <a href="https://kareenagandhi.github.io/vitalmind-mobile.html" class="work-card-btn" target="_blank">View prototype &rarr;</a>
-        <div class="work-inner-card">
-          <div class="work-inner-label">The moment</div>
-          <div class="work-inner-text">Someone feels off but can't name why — and there's no low-friction way to process it.</div>
-          <div class="work-inner-metric">What I'd measure: 7-day check-in streak rate</div>
-        </div>
+        <a href="https://kareenagandhi.github.io/vitalmind-mobile.html" class="work-card-btn" target="_blank">View prototype →</a>
+        <div class="work-inner-card"><div class="work-inner-label">The moment</div><div class="work-inner-text">Someone feels off but can't name why — and there's no low-friction way to process it.</div><div class="work-inner-metric">What I'd measure: 7-day check-in streak rate</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ PRODUCT TEARDOWNS (lilac bg) ═══════════ -->
 <section id="teardowns" class="section-lilac">
   <div class="max-w">
+    <div class="section-divider reveal"></div>
     <h2 class="h-section reveal">How I think about products</h2>
     <p class="section-desc section-desc-muted reveal">Breaking down the product decisions behind popular apps — what works, what doesn't, and what I'd change.</p>
-
     <div class="teardown-list">
-      <div class="teardown-item reveal">
-        <h3>Splitwise</h3>
-        <p class="teardown-desc">Analyzed the group expense tracking flow, payment settlement UX, and how the app handles trust in financial sharing among friends. Identified 3 friction points in the split creation flow.</p>
-        <a href="#" class="teardown-link">Read teardown</a>
-      </div>
-      <div class="teardown-item reveal">
-        <h3>Duolingo</h3>
-        <p class="teardown-desc">Exceptional at bringing people back. The open question is how much each return teaches. Deconstructed the gamification engine: streak mechanics, XP systems, and social leaderboards.</p>
-        <a href="#" class="teardown-link">Read teardown</a>
-      </div>
-      <div class="teardown-item reveal">
-        <h3>Notion</h3>
-        <p class="teardown-desc">Examined the modular block system and workspace collaboration. Analyzed how flexibility creates both power and onboarding friction for new users.</p>
-        <a href="#" class="teardown-link">Read teardown</a>
-      </div>
+      <div class="teardown-item reveal-left"><h3>Splitwise</h3><p class="teardown-desc">Analyzed the group expense tracking flow, payment settlement UX, and how the app handles trust in financial sharing among friends. Identified 3 friction points in the split creation flow.</p><a href="#" class="teardown-link">Read teardown →</a></div>
+      <div class="teardown-item reveal-left"><h3>Duolingo</h3><p class="teardown-desc">Exceptional at bringing people back. The open question is how much each return teaches. Deconstructed the gamification engine: streak mechanics, XP systems, and social leaderboards.</p><a href="#" class="teardown-link">Read teardown →</a></div>
+      <div class="teardown-item reveal-left"><h3>Notion</h3><p class="teardown-desc">Examined the modular block system and workspace collaboration. Analyzed how flexibility creates both power and onboarding friction for new users.</p><a href="#" class="teardown-link">Read teardown →</a></div>
     </div>
-
     <div class="also-built-title reveal">Also built</div>
     <div class="teardown-list">
-      <div class="also-item reveal">
-        <h3>ChipIn</h3>
-        <div class="also-tech">React, Payment Gateway Integration</div>
-        <p>Pre-funded group trip wallet — friends pool money before a trip and pay shared expenses from a common fund, no bank linking required.</p>
-      </div>
+      <div class="also-item reveal-left"><h3>ChipIn</h3><div class="also-tech">React, Payment Gateway Integration</div><p>Pre-funded group trip wallet — friends pool money before a trip and pay shared expenses from a common fund, no bank linking required.</p></div>
     </div>
-    <a href="https://github.com/KGOMG" class="also-gh" target="_blank">See my GitHub</a>
+    <a href="https://github.com/KGOMG" class="also-gh reveal" target="_blank">See my GitHub →</a>
   </div>
 </section>
 
-<!-- ═══════════ SKILLS (paper bg) ═══════════ -->
 <section id="skills" class="section-paper">
   <div class="max-w">
+    <div class="section-divider reveal"></div>
     <h2 class="h-section reveal">Skills and tools</h2>
-
     <div class="skills-groups">
-      <div class="reveal">
-        <h4>Product & Strategy</h4>
-        <div class="skills-chips">
-          <span class="skill-chip">PRD documentation</span>
-          <span class="skill-chip">Requirement gathering</span>
-          <span class="skill-chip">Prioritisation</span>
-          <span class="skill-chip">Product research</span>
-          <span class="skill-chip">Competitive analysis</span>
-          <span class="skill-chip">Agile/Scrum</span>
-          <span class="skill-chip">Stakeholder management</span>
-          <span class="skill-chip">Roadmapping</span>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <h4>Engineering & Design</h4>
-        <div class="skills-chips">
-          <span class="skill-chip">React / JSX</span>
-          <span class="skill-chip">HTML / CSS / JS</span>
-          <span class="skill-chip">Figma</span>
-          <span class="skill-chip">Prototyping</span>
-          <span class="skill-chip">Mobile-first design</span>
-          <span class="skill-chip">AI & LLM APIs</span>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <h4>Data & Analytics</h4>
-        <div class="skills-chips">
-          <span class="skill-chip">SQL</span>
-          <span class="skill-chip">Python</span>
-          <span class="skill-chip">Data analysis</span>
-          <span class="skill-chip">A/B testing</span>
-          <span class="skill-chip">Google Analytics</span>
-          <span class="skill-chip">Delivery management</span>
-        </div>
-      </div>
+      <div class="reveal"><h4>Product & Strategy</h4><div class="skills-chips"><span class="skill-chip">PRD documentation</span><span class="skill-chip">Requirement gathering</span><span class="skill-chip">Prioritisation</span><span class="skill-chip">Product research</span><span class="skill-chip">Competitive analysis</span><span class="skill-chip">Agile/Scrum</span><span class="skill-chip">Stakeholder management</span><span class="skill-chip">Roadmapping</span></div></div>
+      <div class="reveal"><h4>Engineering & Design</h4><div class="skills-chips"><span class="skill-chip">React / JSX</span><span class="skill-chip">HTML / CSS / JS</span><span class="skill-chip">Figma</span><span class="skill-chip">Prototyping</span><span class="skill-chip">Mobile-first design</span><span class="skill-chip">AI & LLM APIs</span></div></div>
+      <div class="reveal"><h4>Data & Analytics</h4><div class="skills-chips"><span class="skill-chip">SQL</span><span class="skill-chip">Python</span><span class="skill-chip">Data analysis</span><span class="skill-chip">A/B testing</span><span class="skill-chip">Google Analytics</span><span class="skill-chip">Delivery management</span></div></div>
     </div>
-
-    <div class="cert-line reveal">
-      <strong>Certifications:</strong> Product Management Job Simulation and Project Management Certification
-    </div>
+    <div class="cert-line reveal"><strong>Certifications:</strong> Product Management Job Simulation and Project Management Certification</div>
   </div>
 </section>
 
-<!-- ═══════════ CONTACT (dark bg) ═══════════ -->
 <section id="contact" class="contact-section">
   <div class="max-w">
+    <div class="section-divider reveal" style="background: var(--accent);"></div>
     <h2 class="contact-heading reveal">Let's connect and build<br>something meaningful.</h2>
     <div class="contact-label reveal reveal-d1">Email</div>
     <a href="mailto:Kareena.g7788@gmail.com" class="contact-email reveal reveal-d2">Kareena.g7788@gmail.com</a>
@@ -827,10 +589,9 @@ footer {
   </div>
 </section>
 
-<!-- ═══════════ FOOTER ═══════════ -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-copy">&copy; 2026 Kareena Gandhi</div>
+    <div class="footer-copy">© 2026 Kareena Gandhi</div>
     <div class="footer-links">
       <a href="mailto:Kareena.g7788@gmail.com">Kareena.g7788@gmail.com</a>
       <a href="https://linkedin.com/in/kareenagandhi/" target="_blank">LinkedIn</a>
@@ -840,82 +601,110 @@ footer {
 </footer>
 
 <script>
-// Nav hide/show on scroll
+// Cursor glow
+const glow = document.getElementById('cursorGlow');
+let glowActive = false;
+document.addEventListener('mousemove', (e) => {
+  if (!glowActive) { glow.classList.add('active'); glowActive = true; }
+  requestAnimationFrame(() => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+});
+
+// Button hover glow
+document.querySelectorAll('.btn-pill').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    btn.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+    btn.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+  });
+});
+
+// Nav
 let lastY = 0;
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   nav.style.transform = y > lastY && y > 100 ? 'translateY(-100%)' : 'translateY(0)';
+  nav.classList.toggle('scrolled', y > 50);
   lastY = y;
 });
 
 // Scroll reveal
-const revealEls = document.querySelectorAll('.reveal');
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale, .section-divider');
 const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  });
-}, { threshold: 0.1 });
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 revealEls.forEach(el => obs.observe(el));
+
+// Experience timeline animation
+const expTimeline = document.getElementById('expTimeline');
+const expObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animate'); expObs.unobserve(e.target); } });
+}, { threshold: 0.3 });
+expObs.observe(expTimeline);
+
+// Hero typing effect
+const phrases = ["I turn ideas into products people actually use.", "I build things users didn't know they needed.", "I make complexity feel effortless."];
+let phraseIdx = 0, charIdx = 0, deleting = false;
+const typingEl = document.getElementById('heroTyping');
+function typeLoop() {
+  const current = phrases[phraseIdx];
+  if (!deleting) {
+    typingEl.textContent = current.substring(0, charIdx + 1);
+    charIdx++;
+    if (charIdx === current.length) { setTimeout(() => { deleting = true; typeLoop(); }, 2500); return; }
+    setTimeout(typeLoop, 50 + Math.random() * 30);
+  } else {
+    typingEl.textContent = current.substring(0, charIdx);
+    charIdx--;
+    if (charIdx < 0) { deleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; charIdx = 0; setTimeout(typeLoop, 400); return; }
+    setTimeout(typeLoop, 25);
+  }
+}
+setTimeout(typeLoop, 1200);
+
+// 3D tilt on work cards
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = 'perspective(800px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) scale(1.02)';
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) scale(1)'; });
+});
 
 // Pull a thread
 const threadSteps = [
-  [
-    { label: 'Observation', text: 'Friends split bills after a trip, but nobody budgets together before it starts. The trust problem isn\'t tracking — it\'s commitment.' },
-    { label: 'User problem', text: '"We always overspend because nobody knows how much is left in the pool until someone checks Venmo."' },
-    { label: 'Product idea', text: 'ChipIn — a pre-funded group wallet where everyone contributes before the trip and pays shared expenses from a common pool.' }
-  ],
-  [
-    { label: 'Observation', text: 'New grads apply to 50+ jobs with zero personalized guidance. Generic tips don\'t work when every resume is different.' },
-    { label: 'User problem', text: '"I\'ve sent 60 applications and I still don\'t know if my resume is the problem or my targeting."' },
-    { label: 'Product idea', text: 'ApplyBright — an AI career coach that reviews resumes, personalizes job search strategy, and preps for interviews.' }
-  ],
-  [
-    { label: 'Observation', text: 'Users abandon carts when delivery ETAs are vague. Speed isn\'t just logistics — it\'s UX confidence.' },
-    { label: 'User problem', text: '"I need milk now but the app says 45-90 minutes. I\'ll just go to the store."' },
-    { label: 'Product idea', text: 'ZipBasket — hyper-local grocery delivery promising under 10 minutes with 3-step checkout and real-time tracking.' }
-  ]
+  [{ label: 'Observation', text: "Friends split bills after a trip, but nobody budgets together before it starts. The trust problem isn't tracking — it's commitment." },
+   { label: 'User problem', text: '"We always overspend because nobody knows how much is left in the pool until someone checks Venmo."' },
+   { label: 'Product idea', text: "ChipIn — a pre-funded group wallet where everyone contributes before the trip and pays shared expenses from a common pool." }],
+  [{ label: 'Observation', text: "New grads apply to 50+ jobs with zero personalized guidance. Generic tips don't work when every resume is different." },
+   { label: 'User problem', text: "\"I've sent 60 applications and I still don't know if my resume is the problem or my targeting.\"" },
+   { label: 'Product idea', text: "ApplyBright — an AI career coach that reviews resumes, personalizes job search strategy, and preps for interviews." }],
+  [{ label: 'Observation', text: "Users abandon carts when delivery ETAs are vague. Speed isn't just logistics — it's UX confidence." },
+   { label: 'User problem', text: "\"I need milk now but the app says 45-90 minutes. I'll just go to the store.\"" },
+   { label: 'Product idea', text: "ZipBasket — hyper-local grocery delivery promising under 10 minutes with 3-step checkout and real-time tracking." }]
 ];
-let currentThread = 0;
-let currentStep = 0;
-
+let currentThread = 0, currentStep = 0;
 function showThread(idx) {
-  currentThread = idx;
-  currentStep = 0;
+  currentThread = idx; currentStep = 0;
   document.querySelectorAll('.thread-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
   document.querySelectorAll('.thread-step').forEach(s => s.classList.remove('active'));
   document.getElementById('thread-' + idx).classList.add('active');
   updateThreadStep();
-  document.querySelector('.thread-next').textContent = 'Next: user problem';
 }
-
 function updateThreadStep() {
   const step = threadSteps[currentThread][currentStep];
   const el = document.getElementById('thread-' + currentThread);
   el.querySelector('.thread-step-label').innerHTML = '<span class="dot"></span> ' + step.label;
   el.querySelector('p').textContent = step.text;
-
-  const nextBtn = document.querySelector('.thread-next');
   const labels = ['user problem', 'product idea', 'observation'];
-  if (currentStep < 2) {
-    nextBtn.textContent = 'Next: ' + labels[currentStep + 1];
-    nextBtn.style.display = '';
-  } else {
-    nextBtn.textContent = 'Next: observation';
-  }
+  document.querySelector('.thread-next').textContent = 'Next: ' + labels[(currentStep + 1) % 3] + ' \u2192';
 }
+function advanceThread() { currentStep = (currentStep + 1) % 3; updateThreadStep(); }
 
-function advanceThread() {
-  currentStep = (currentStep + 1) % 3;
-  updateThreadStep();
-}
+function toggleApproach(el) { el.classList.toggle('open'); }
 
-// Approach accordion
-function toggleApproach(el) {
-  el.classList.toggle('open');
-}
-
-// Experience tabs
 function showExp(entry, id) {
   document.querySelectorAll('.exp-entry').forEach(e => e.classList.remove('active'));
   entry.classList.add('active');
@@ -923,14 +712,23 @@ function showExp(entry, id) {
   document.getElementById(id).classList.add('show');
 }
 
-// Smooth scroll for anchor links
+// Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
-  });
+  a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); } });
+});
+
+// Parallax scroll for hero
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const hero = document.querySelector('.hero');
+  if (y < hero.offsetHeight) {
+    const els = hero.querySelectorAll('.hero-anim');
+    els.forEach((el, i) => {
+      el.style.transform = 'translateY(' + (y * (0.05 + i * 0.015)) + 'px)';
+      el.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * 0.8));
+    });
+  }
 });
 </script>
-
 </body>
 </html>
