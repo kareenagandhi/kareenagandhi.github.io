@@ -50,7 +50,19 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
   font-family: 'Bricolage Grotesque', sans-serif;
   font-weight: 700; font-size: 15px; color: var(--paper); text-decoration: none;
 }
+.nav-links {
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-links a {
+  color: var(--paper); font-family: 'Figtree', sans-serif; font-size: 14px;
+  font-weight: 500; padding: 8px 16px; border-radius: 999px;
+  transition: background 0.25s, color 0.25s, transform 0.2s;
+  position: relative;
+}
+.nav-links a:hover { background: rgba(243,240,232,0.1); transform: translateY(-1px); }
+.nav-links a.active { background: var(--accent); color: var(--ink); }
 .nav-menu-btn {
+  display: none;
   background: transparent; border: 1px solid var(--border-light);
   color: var(--paper); padding: 8px 20px; border-radius: 999px;
   font-family: 'Figtree', sans-serif; font-size: 14px; cursor: pointer;
@@ -85,6 +97,10 @@ nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
   transition: transform 0.3s;
 }
 .nav-close:hover { transform: rotate(90deg); }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-menu-btn { display: block; }
+}
 
 /* HERO */
 .hero {
@@ -393,6 +409,13 @@ footer { background: var(--ink); color: var(--muted); padding: 32px; border-top:
 
 <nav id="nav">
   <a href="#" class="nav-name">Kareena Gandhi</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
   <button class="nav-menu-btn" onclick="document.getElementById('navOverlay').classList.add('open')">Menu</button>
 </nav>
 <div id="navOverlay" class="nav-overlay">
@@ -621,11 +644,19 @@ document.querySelectorAll('.btn-pill').forEach(btn => {
 // Nav
 let lastY = 0;
 const nav = document.getElementById('nav');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   nav.style.transform = y > lastY && y > 100 ? 'translateY(-100%)' : 'translateY(0)';
   nav.classList.toggle('scrolled', y > 50);
   lastY = y;
+  // Active nav highlight
+  let current = '';
+  sections.forEach(s => { if (y >= s.offsetTop - 200) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
 });
 
 // Scroll reveal
