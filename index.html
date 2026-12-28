@@ -3,247 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kareena Gandhi | Early Product Manager</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Kareena Gandhi — Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink: #0f1115;
-  --paper: #faf9f6;
-  --paper-2: #f0ede6;
-  --lilac: #dcd7ff;
-  --accent: #6c63ff;
-  --accent-light: #a5a0ff;
-  --muted: #8b8d97;
-  --coral: #ff6b6b;
-  --teal: #2dd4bf;
-  --amber: #f59e0b;
-  --rose: #f472b6;
-}
+:root{--bg:#faf8f4;--fg:#1a1a1a;--muted:#7a7a7a;--accent:#4f46e5;--accent-light:#818cf8;--surface:#fff;--border:rgba(0,0,0,0.08);--radius:16px}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:'Figtree',sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden;line-height:1.6}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;font-size:15px;line-height:1.65}
 ::selection{background:var(--accent);color:#fff}
-h1,h2,h3,h4,h5{font-family:'Bricolage Grotesque',sans-serif}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
-
-/* SCROLL PROGRESS */
-.scroll-bar{position:fixed;top:0;left:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--accent),var(--coral),var(--accent));width:0%;transition:width 0.05s}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;background:rgba(15,17,21,0.8);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,0.04);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1)}
-.nav-logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--accent),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.nav-links{display:flex;gap:4px;align-items:center}
-.nav-links a{font-size:13px;font-weight:500;color:rgba(250,249,246,0.5);padding:8px 16px;border-radius:999px;transition:all 0.3s}
-.nav-links a:hover{color:var(--paper);background:rgba(255,255,255,0.06)}
-.nav-links a.active{color:var(--ink);background:var(--accent)}
-.nav-cta{font-size:13px;font-weight:600;color:var(--ink);background:var(--paper);padding:8px 20px;border-radius:999px;transition:all 0.3s}
-.nav-cta:hover{background:var(--accent);color:#fff;transform:scale(1.05)}
-.nav-mob{display:none;background:none;border:1px solid rgba(255,255,255,0.15);color:var(--paper);padding:8px 18px;border-radius:999px;font-family:'Figtree',sans-serif;font-size:13px;cursor:pointer}
-@media(max-width:768px){.nav-links{display:none}.nav-mob{display:block}.nav-cta{display:none}}
-.mob-menu{position:fixed;inset:0;z-index:99;background:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:32px;opacity:0;pointer-events:none;transition:opacity 0.4s}
-.mob-menu.open{opacity:1;pointer-events:all}
-.mob-menu a{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:700;color:var(--paper);transition:color 0.3s}
-.mob-menu a:hover{color:var(--accent)}
-.mob-close{position:absolute;top:20px;right:32px;background:none;border:1px solid rgba(255,255,255,0.15);color:var(--paper);padding:8px 18px;border-radius:999px;font-family:'Figtree',sans-serif;font-size:13px;cursor:pointer}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background:rgba(250,248,244,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:transform 0.3s}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.nav-name{font-family:'Instrument Serif',serif;font-size:20px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);transition:color 0.2s;letter-spacing:0.01em}
+.nav-links a:hover{color:var(--fg)}
+.nav-cta{font-size:13px;font-weight:600;color:#fff;background:var(--fg);padding:9px 22px;border-radius:999px;transition:all 0.2s}
+.nav-cta:hover{background:var(--accent)}
+.nav-mob{display:none;background:none;border:1px solid var(--border);padding:8px 18px;border-radius:999px;font:13px/1 'Inter',sans-serif;cursor:pointer}
+@media(max-width:768px){.nav-links{display:none}.nav-mob{display:block}}
+.mob-overlay{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mob-overlay.open{opacity:1;pointer-events:all}
+.mob-overlay a{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--fg)}
+.mob-overlay .mob-x{position:absolute;top:20px;right:28px;background:none;border:1px solid var(--border);padding:8px 18px;border-radius:999px;font:13px/1 'Inter',sans-serif;cursor:pointer}
 
 /* HERO */
-.hero{padding:200px 32px 120px;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
-.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:800px;height:800px;background:radial-gradient(circle,rgba(108,99,255,0.12) 0%,transparent 70%);pointer-events:none}
-.hero::after{content:'';position:absolute;bottom:-200px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,107,0.08) 0%,transparent 70%);pointer-events:none}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:999px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.2);font-size:13px;font-weight:600;color:var(--accent-light);margin-bottom:28px}
-.hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
-.hero-title{font-size:clamp(2.8rem,7vw,5rem);font-weight:800;line-height:1.05;margin-bottom:28px;letter-spacing:-1px}
-.hero-title .gradient{background:linear-gradient(135deg,var(--accent-light),var(--coral),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 200%;animation:gradShift 6s ease-in-out infinite}
-@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero-sub{font-size:clamp(1.1rem,2.5vw,1.4rem);color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:40px;font-weight:400}
-.hero-sub strong{color:var(--paper);font-weight:600}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:72px}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:none;cursor:pointer;transition:all 0.3s cubic-bezier(0.16,1,0.3,1);box-shadow:0 4px 24px rgba(108,99,255,0.3)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,99,255,0.4)}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:999px;font-family:'Figtree',sans-serif;font-size:14px;font-weight:600;background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,0.15);cursor:pointer;transition:all 0.3s}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,0.05)}
+.hero{padding:180px 28px 100px;position:relative}
+.hero-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:#e8e6ff;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.03em;margin-bottom:28px}
+.hero-label .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.08;margin-bottom:24px;max-width:720px;letter-spacing:-0.02em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--muted);max-width:540px;line-height:1.65;margin-bottom:40px}
+.hero-sub strong{color:var(--fg);font-weight:600}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:80px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;font:600 14px/1 'Inter',sans-serif;border:1px solid var(--border);color:var(--fg);background:#fff;cursor:pointer;transition:all 0.2s}
+.btn:hover{border-color:var(--fg)}
+.btn-primary{background:var(--fg);color:#fff;border-color:var(--fg)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent)}
 
-/* BENTO GRID */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:0}
-.bento-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:32px;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);position:relative;overflow:hidden}
-.bento-card:hover{border-color:rgba(108,99,255,0.3);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.3)}
-.bento-card.span-2{grid-column:span 2}
-.bento-icon{font-size:28px;margin-bottom:16px;display:block}
-.bento-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent-light);margin-bottom:8px}
-.bento-value{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;line-height:1.2;margin-bottom:8px}
-.bento-desc{font-size:14px;color:var(--muted);line-height:1.6}
-.bento-counter{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2.5rem,5vw,3.5rem);font-weight:800;background:linear-gradient(135deg,var(--accent-light),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.bento-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.4s}
-.bento-card:hover::before{opacity:1}
-@media(max-width:768px){.bento{grid-template-columns:1fr}.bento-card.span-2{grid-column:span 1}}
+/* PROOF BAR */
+.proof-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:0}
+.proof-item{background:var(--surface);padding:28px 24px;text-align:center}
+.proof-num{font-family:'Instrument Serif',serif;font-size:36px;color:var(--accent);line-height:1;margin-bottom:4px}
+.proof-label{font-size:12px;color:var(--muted);font-weight:500}
+@media(max-width:600px){.proof-bar{grid-template-columns:repeat(2,1fr)}}
 
-/* SECTION */
-.section{padding:120px 32px;position:relative}
-.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--accent-light);margin-bottom:16px;display:flex;align-items:center;gap:12px}
-.section-label::before{content:'';width:24px;height:2px;background:var(--accent)}
-.section-title{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-0.5px}
-.section-sub{font-size:16px;color:var(--muted);max-width:600px;line-height:1.7;margin-bottom:56px}
+/* SECTIONS */
+.section{padding:120px 28px}
+.section-sm{padding:80px 28px}
+.section-alt{background:var(--surface)}
+.section-dark{background:var(--fg);color:#fff}
+.section-dark .muted{color:rgba(255,255,255,0.5)}
+.section-dark .border{border-color:rgba(255,255,255,0.1)}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:16px}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.12;margin-bottom:16px;letter-spacing:-0.01em;max-width:640px}
+.section-sub{font-size:16px;color:var(--muted);max-width:520px;line-height:1.65;margin-bottom:56px}
 
-/* ABOUT - EDITORIAL */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-.about-text{font-size:16px;line-height:1.8;color:rgba(250,249,246,0.7);margin-bottom:24px}
-.about-text strong{color:var(--paper);font-weight:600}
-.about-quote{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:700;line-height:1.3;padding:32px;background:linear-gradient(135deg,rgba(108,99,255,0.1),rgba(255,107,107,0.05));border-radius:20px;border-left:3px solid var(--accent);margin-top:24px;position:relative}
-.approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.approach-card{padding:24px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);cursor:default}
-.approach-card:hover{border-color:rgba(108,99,255,0.3);transform:translateY(-4px);background:rgba(108,99,255,0.05)}
-.approach-num{font-family:'Bricolage Grotesque',sans-serif;font-size:36px;font-weight:800;color:rgba(108,99,255,0.15);margin-bottom:8px;transition:color 0.3s}
-.approach-card:hover .approach-num{color:var(--accent)}
-.approach-card h4{font-size:16px;font-weight:700;margin-bottom:6px}
-.approach-card p{font-size:13px;color:var(--muted);line-height:1.6}
-@media(max-width:768px){.about-grid{grid-template-columns:1fr}.approach-grid{grid-template-columns:1fr}}
+/* FEATURED CASE STUDY */
+.case-study{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.cs-header{padding:48px;border-bottom:1px solid var(--border)}
+.cs-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:12px}
+.cs-title{font-family:'Instrument Serif',serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin-bottom:12px}
+.cs-subtitle{font-size:15px;color:var(--muted);max-width:560px;line-height:1.6}
+.cs-body{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
+.cs-col{padding:40px 48px;border-right:1px solid var(--border)}
+.cs-col:last-child{border-right:none}
+.cs-col-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:12px}
+.cs-col p{font-size:14px;color:#555;line-height:1.7}
+.cs-col ul{list-style:none;padding:0}
+.cs-col ul li{font-size:14px;color:#555;line-height:1.7;padding:6px 0;padding-left:18px;position:relative}
+.cs-col ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-weight:600}
+.cs-metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border)}
+.cs-metric{padding:28px 48px;border-right:1px solid var(--border);text-align:center}
+.cs-metric:last-child{border-right:none}
+.cs-metric-num{font-family:'Instrument Serif',serif;font-size:28px;color:var(--accent);margin-bottom:4px}
+.cs-metric-label{font-size:12px;color:var(--muted);font-weight:500}
+.cs-footer{padding:24px 48px;display:flex;justify-content:space-between;align-items:center}
+.cs-footer-link{font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;transition:gap 0.2s}
+.cs-footer-link:hover{gap:12px}
+@media(max-width:768px){.cs-body{grid-template-columns:1fr}.cs-col{border-right:none;border-bottom:1px solid var(--border)}.cs-col:last-child{border-bottom:none}.cs-metrics{grid-template-columns:1fr}.cs-metric{border-right:none;border-bottom:1px solid var(--border)}.cs-metric:last-child{border-bottom:none}.cs-header,.cs-col,.cs-footer{padding:28px 24px}}
+
+/* PROJECT CARDS */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all 0.3s cubic-bezier(0.16,1,0.3,1)}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.08);border-color:rgba(79,70,229,0.2)}
+.pc-top{padding:36px 32px 28px}
+.pc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
+.pc-tag.coral{color:#ef4444}.pc-tag.teal{color:#0d9488}.pc-tag.purple{color:var(--accent)}
+.pc-title{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.2;margin-bottom:10px}
+.pc-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.pc-link{font-size:13px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;transition:gap 0.2s}
+.pc-link:hover{gap:10px}
+.pc-bottom{padding:20px 32px;border-top:1px solid var(--border);background:rgba(0,0,0,0.01)}
+.pc-insight-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px}
+.pc-insight{font-size:13px;line-height:1.5;color:#555}
+@media(max-width:768px){.project-grid{grid-template-columns:1fr}}
 
 /* EXPERIENCE */
-.exp-cards{display:flex;flex-direction:column;gap:16px}
-.exp-card{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:36px;border-radius:20px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);cursor:pointer}
-.exp-card:hover{border-color:rgba(108,99,255,0.3);background:rgba(108,99,255,0.03);transform:translateY(-2px)}
-.exp-left{display:flex;flex-direction:column}
-.exp-year{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;color:var(--accent-light);margin-bottom:4px}
-.exp-company{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
-.exp-role{font-size:14px;color:var(--muted)}
-.exp-right{}
-.exp-highlights{list-style:none;padding:0;margin:0 0 16px}
-.exp-highlights li{font-size:14px;line-height:1.65;color:rgba(250,249,246,0.6);margin-bottom:8px;padding-left:20px;position:relative}
-.exp-highlights li::before{content:'→';position:absolute;left:0;color:var(--accent);font-weight:600}
-.exp-tags{display:flex;flex-wrap:wrap;gap:6px}
-.exp-tag{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid rgba(255,255,255,0.08);color:rgba(250,249,246,0.5);transition:all 0.3s}
-.exp-tag:hover{border-color:var(--accent);color:var(--accent)}
-@media(max-width:768px){.exp-card{grid-template-columns:1fr;gap:16px}}
-
-/* PROJECTS - FULL WIDTH SHOWCASES */
-.projects{display:flex;flex-direction:column;gap:24px}
-.project{border-radius:24px;padding:56px 48px;position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.16,1,0.3,1);cursor:default;border:1px solid rgba(255,255,255,0.06)}
-.project:hover{transform:translateY(-4px);box-shadow:0 24px 64px rgba(0,0,0,0.3)}
-.project-1{background:linear-gradient(135deg,rgba(108,99,255,0.12),rgba(45,212,191,0.06))}
-.project-1:hover{border-color:rgba(108,99,255,0.3)}
-.project-2{background:linear-gradient(135deg,rgba(255,107,107,0.1),rgba(245,158,11,0.06))}
-.project-2:hover{border-color:rgba(255,107,107,0.3)}
-.project-3{background:linear-gradient(135deg,rgba(45,212,191,0.1),rgba(108,99,255,0.06))}
-.project-3:hover{border-color:rgba(45,212,191,0.3)}
-.project-4{background:linear-gradient(135deg,rgba(244,114,182,0.1),rgba(108,99,255,0.06))}
-.project-4:hover{border-color:rgba(244,114,182,0.3)}
-.project-num{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;opacity:0.5}
-.project-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
-.project h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:12px;line-height:1.15}
-.project .question{font-size:16px;color:rgba(250,249,246,0.5);line-height:1.6;margin-bottom:28px;font-style:italic}
-.project-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:999px;font-size:14px;font-weight:600;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);border:none;cursor:pointer;font-family:'Figtree',sans-serif}
-.project-1 .project-btn{background:var(--accent);color:#fff}
-.project-1 .project-btn:hover{box-shadow:0 8px 24px rgba(108,99,255,0.4);transform:translateY(-2px)}
-.project-2 .project-btn{background:var(--coral);color:#fff}
-.project-2 .project-btn:hover{box-shadow:0 8px 24px rgba(255,107,107,0.4);transform:translateY(-2px)}
-.project-3 .project-btn{background:var(--teal);color:var(--ink)}
-.project-3 .project-btn:hover{box-shadow:0 8px 24px rgba(45,212,191,0.4);transform:translateY(-2px)}
-.project-4 .project-btn{background:var(--rose);color:#fff}
-.project-4 .project-btn:hover{box-shadow:0 8px 24px rgba(244,114,182,0.4);transform:translateY(-2px)}
-.project-insight{background:rgba(0,0,0,0.2);border-radius:16px;padding:28px;border:1px solid rgba(255,255,255,0.06)}
-.insight-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;opacity:0.5}
-.insight-text{font-size:15px;line-height:1.6;margin-bottom:12px}
-.insight-metric{font-size:13px;color:var(--accent-light);font-weight:600;display:flex;align-items:center;gap:6px}
-.insight-metric::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
-@media(max-width:768px){.project{padding:32px 24px}.project-grid{grid-template-columns:1fr;gap:24px}}
+.exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.exp-row{display:grid;grid-template-columns:200px 1fr;background:var(--surface);padding:0;transition:background 0.2s;cursor:pointer}
+.exp-row:hover{background:rgba(79,70,229,0.02)}
+.exp-left{padding:32px;border-right:1px solid var(--border)}
+.exp-right{padding:32px}
+.exp-year{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.exp-company{font-family:'Instrument Serif',serif;font-size:18px;line-height:1.2}
+.exp-role{font-size:13px;color:var(--muted);margin-top:2px}
+.exp-desc{font-size:14px;color:#555;line-height:1.65;margin-bottom:12px}
+.exp-impact{font-size:13px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+.exp-impact::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.exp-tag{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-weight:500}
+@media(max-width:768px){.exp-row{grid-template-columns:1fr}.exp-left{border-right:none;border-bottom:1px solid var(--border);padding:24px}.exp-right{padding:24px}}
 
 /* TEARDOWNS */
-.td-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.td-card{padding:28px;border-radius:20px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);cursor:default}
-.td-card:hover{border-color:rgba(108,99,255,0.3);transform:translateY(-4px)}
-.td-emoji{font-size:32px;margin-bottom:16px;display:block}
-.td-card h4{font-size:18px;font-weight:700;margin-bottom:8px}
-.td-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px}
-.td-link{font-size:13px;font-weight:600;color:var(--accent-light);transition:color 0.3s}
-.td-link:hover{color:var(--accent)}
-.also-section{margin-top:56px;padding:32px;border-radius:20px;background:linear-gradient(135deg,rgba(108,99,255,0.08),rgba(45,212,191,0.04));border:1px solid rgba(108,99,255,0.1)}
-.also-section h4{font-size:18px;font-weight:700;margin-bottom:8px}
-.also-section .tag{font-size:12px;color:var(--teal);font-weight:600;margin-bottom:8px}
-.also-section p{font-size:14px;color:var(--muted);line-height:1.6}
-@media(max-width:768px){.td-grid{grid-template-columns:1fr}}
+.td-list{display:flex;flex-direction:column}
+.td-item{display:grid;grid-template-columns:1fr 2fr;gap:0;padding:28px 0;border-bottom:1px solid var(--border);transition:all 0.3s}
+.td-item:first-child{border-top:1px solid var(--border)}
+.td-item:hover{padding-left:12px}
+.td-name{font-family:'Instrument Serif',serif;font-size:22px}
+.td-desc{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-text{font-size:15px;line-height:1.75;color:#555;margin-bottom:20px}
+.about-text strong{color:var(--fg);font-weight:600}
+.about-quote{font-family:'Instrument Serif',serif;font-size:28px;line-height:1.3;padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:16px;color:var(--fg)}
+.about-method{display:flex;flex-direction:column;gap:0}
+.method-step{padding:20px 0;border-bottom:1px solid var(--border);display:flex;gap:16px;transition:all 0.3s}
+.method-step:first-child{border-top:1px solid var(--border)}
+.method-step:hover{padding-left:12px}
+.method-num{font-family:'Instrument Serif',serif;font-size:28px;color:rgba(79,70,229,0.2);min-width:36px;line-height:1;transition:color 0.3s}
+.method-step:hover .method-num{color:var(--accent)}
+.method-step h4{font-size:14px;font-weight:700;margin-bottom:2px}
+.method-step p{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
 
 /* SKILLS */
-.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.skill-group{margin-bottom:32px}
-.skill-group h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent-light);margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.skill-group h4::before{content:'';width:12px;height:2px;background:var(--accent)}
-.skill-list{display:flex;flex-direction:column;gap:8px}
-.skill-bar{position:relative;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);overflow:hidden;transition:all 0.3s}
-.skill-bar::after{content:'';position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(108,99,255,0.15),transparent);width:0%;transition:width 0.8s cubic-bezier(0.16,1,0.3,1)}
-.skill-bar.filled::after{width:var(--fill,70%)}
-.skill-bar:hover{border-color:rgba(108,99,255,0.3);transform:translateX(8px)}
-.skill-bar span{position:relative;z-index:1}
-.cert-box{margin-top:48px;padding:24px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);font-size:14px;color:var(--muted)}
-.cert-box strong{color:var(--paper)}
-@media(max-width:768px){.skills-layout{grid-template-columns:1fr}}
+.skill-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.skill-col h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:16px}
+.skill-col ul{list-style:none;padding:0}
+.skill-col li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--border);color:#555;transition:all 0.2s}
+.skill-col li:hover{color:var(--fg);padding-left:8px}
+@media(max-width:768px){.skill-cols{grid-template-columns:1fr}}
 
 /* CONTACT */
-.contact{padding:160px 32px;position:relative;overflow:hidden;text-align:center}
-.contact::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(108,99,255,0.1) 0%,transparent 60%);pointer-events:none}
-.contact-heading{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:16px;position:relative}
-.contact-heading .gradient{background:linear-gradient(135deg,var(--accent-light),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.contact-sub{font-size:16px;color:var(--muted);margin-bottom:48px;position:relative}
-.contact-email{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;display:inline-block;margin-bottom:40px;position:relative;background:linear-gradient(90deg,var(--accent-light),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;transition:letter-spacing 0.4s}
-.contact-email:hover{letter-spacing:3px}
-.contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.contact{text-align:center;padding:120px 28px}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin-bottom:16px}
+.contact h2 em{font-style:italic;color:var(--accent)}
+.contact-sub{font-size:16px;color:var(--muted);margin-bottom:12px}
+.contact-email{font-family:'Instrument Serif',serif;font-size:clamp(1.2rem,3vw,1.6rem);display:inline-block;margin-bottom:40px;color:var(--accent);transition:letter-spacing 0.3s}
+.contact-email:hover{letter-spacing:2px}
+.contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 /* FOOTER */
-footer{padding:32px;border-top:1px solid rgba(255,255,255,0.04)}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.footer-copy{font-size:13px;color:var(--muted)}
-.footer-links{display:flex;gap:24px}
-.footer-links a{font-size:13px;color:var(--muted);transition:color 0.3s}
-.footer-links a:hover{color:var(--paper)}
+footer{padding:28px;border-top:1px solid var(--border)}
+.footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:var(--muted);transition:color 0.2s}
+.footer-links a:hover{color:var(--fg)}
 
 /* ANIMATIONS */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),transform 0.7s cubic-bezier(0.16,1,0.3,1)}
 .reveal.vis{opacity:1;transform:translateY(0)}
-.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}.reveal-d4{transition-delay:0.4s}
+.r1{transition-delay:0.05s}.r2{transition-delay:0.1s}.r3{transition-delay:0.15s}.r4{transition-delay:0.2s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.anim{opacity:0;animation:fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards}
+.a1{animation-delay:0s}.a2{animation-delay:0.08s}.a3{animation-delay:0.16s}.a4{animation-delay:0.28s}.a5{animation-delay:0.4s}.a6{animation-delay:0.55s}
 
-@keyframes heroIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-.hero-anim{opacity:0;animation:heroIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards}
-.ha1{animation-delay:0.1s}.ha2{animation-delay:0.2s}.ha3{animation-delay:0.4s}.ha4{animation-delay:0.6s}.ha5{animation-delay:0.8s}.ha6{animation-delay:1s}
-
-/* MARQUEE */
-.marquee-wrap{padding:0;overflow:hidden;border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04)}
-.marquee-track{display:flex;animation:scroll 40s linear infinite;width:max-content}
-.marquee-track:hover{animation-play-state:paused}
-@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.marquee-item{padding:20px 48px;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:12px}
-.marquee-item .sep{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0.4;flex-shrink:0}
-
-@media(max-width:600px){
-  nav{padding:14px 20px}
-  .hero{padding:140px 20px 80px;min-height:auto}
-  .section{padding:80px 20px}
-  .contact{padding:100px 20px}
-  .project{padding:28px 20px}
-}
+@media(max-width:600px){.section{padding:80px 20px}.section-sm{padding:56px 20px}nav{padding:14px 20px}.hero{padding:130px 20px 60px}}
 </style>
 </head>
 <body>
-<div class="scroll-bar" id="scrollBar"></div>
 
 <nav id="nav">
-  <a href="#" class="nav-logo">KG</a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#work">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+  <div class="nav-inner">
+    <a href="#" class="nav-name">Kareena Gandhi</a>
+    <div class="nav-links">
+      <a href="#case-study">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+    <button class="nav-mob" onclick="document.getElementById('mob').classList.add('open')">Menu</button>
   </div>
-  <a href="#contact" class="nav-cta">Get in touch</a>
-  <button class="nav-mob" onclick="document.getElementById('mobMenu').classList.add('open')">Menu</button>
 </nav>
-<div id="mobMenu" class="mob-menu">
-  <button class="mob-close" onclick="this.parentElement.classList.remove('open')">Close</button>
-  <a href="#about" onclick="this.parentElement.classList.remove('open')">About</a>
+<div id="mob" class="mob-overlay">
+  <button class="mob-x" onclick="this.parentElement.classList.remove('open')">Close</button>
+  <a href="#case-study" onclick="this.parentElement.classList.remove('open')">Work</a>
   <a href="#experience" onclick="this.parentElement.classList.remove('open')">Experience</a>
-  <a href="#work" onclick="this.parentElement.classList.remove('open')">Work</a>
+  <a href="#about" onclick="this.parentElement.classList.remove('open')">About</a>
   <a href="#skills" onclick="this.parentElement.classList.remove('open')">Skills</a>
   <a href="#contact" onclick="this.parentElement.classList.remove('open')">Contact</a>
 </div>
@@ -251,199 +206,202 @@ footer{padding:32px;border-top:1px solid rgba(255,255,255,0.04)}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="hero-badge hero-anim ha1"><span class="pulse"></span> Open to PM, Product Engineer & Analyst roles</div>
-    <h1 class="hero-title hero-anim ha2">I build products<br>from <span class="gradient">zero to one.</span></h1>
-    <p class="hero-sub hero-anim ha3">Early PM who finds the pain point, writes the PRD, and <strong>codes the working prototype</strong> — because the best way to validate an idea is to ship it.</p>
-    <div class="hero-btns hero-anim ha4">
-      <a href="#work" class="btn-primary">See my work ↓</a>
-      <a href="https://linkedin.com/in/kareenagandhi/" class="btn-outline" target="_blank">LinkedIn ↗</a>
+    <div class="hero-label anim a1"><span class="dot"></span> Open to PM & Product Engineer roles</div>
+    <h1 class="anim a2">I find the problem, write the PRD, and <em>build the prototype myself.</em></h1>
+    <p class="hero-sub anim a3">Most early PMs hand off a spec and wait. I hand off a <strong>working product</strong> — with the research, personas, and metrics baked in. That's what makes me different.</p>
+    <div class="hero-btns anim a4">
+      <a href="#case-study" class="btn btn-primary">See how I work ↓</a>
+      <a href="https://linkedin.com/in/kareenagandhi/" class="btn" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/KGOMG" class="btn" target="_blank">GitHub ↗</a>
     </div>
-    <div class="bento hero-anim ha5">
-      <div class="bento-card"><div class="bento-label">Built</div><div class="bento-counter" data-count="4">0</div><div class="bento-desc">Working product prototypes with PRDs, personas & code</div></div>
-      <div class="bento-card"><div class="bento-label">Experience</div><div class="bento-value">Marketeq Digital<br>PHD Media</div><div class="bento-desc">Product strategy, roadmapping, data analytics</div></div>
-      <div class="bento-card"><div class="bento-label">Approach</div><div class="bento-value" style="font-size:20px;line-height:1.4">Research → PRD → Prototype → Test</div><div class="bento-desc">End-to-end, every time</div></div>
+    <div class="proof-bar anim a5">
+      <div class="proof-item"><div class="proof-num" data-count="4">0</div><div class="proof-label">Shipped prototypes</div></div>
+      <div class="proof-item"><div class="proof-num" data-count="3">0</div><div class="proof-label">Product teardowns</div></div>
+      <div class="proof-item"><div class="proof-num">40%</div><div class="proof-label">Reporting time saved at Marketeq</div></div>
+      <div class="proof-item"><div class="proof-num">30+</div><div class="proof-label">Countries (Marketeq platform)</div></div>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track" id="marquee">
-    <div class="marquee-item">Product Strategy<span class="sep"></span></div>
-    <div class="marquee-item">User Research<span class="sep"></span></div>
-    <div class="marquee-item">PRD Writing<span class="sep"></span></div>
-    <div class="marquee-item">Prototyping<span class="sep"></span></div>
-    <div class="marquee-item">React / JS<span class="sep"></span></div>
-    <div class="marquee-item">SQL & Python<span class="sep"></span></div>
-    <div class="marquee-item">A/B Testing<span class="sep"></span></div>
-    <div class="marquee-item">Figma<span class="sep"></span></div>
-    <div class="marquee-item">Competitive Analysis<span class="sep"></span></div>
-    <div class="marquee-item">Agile / Scrum<span class="sep"></span></div>
-    <div class="marquee-item">Roadmapping<span class="sep"></span></div>
-    <div class="marquee-item">Data Analytics<span class="sep"></span></div>
-    <div class="marquee-item">Product Strategy<span class="sep"></span></div>
-    <div class="marquee-item">User Research<span class="sep"></span></div>
-    <div class="marquee-item">PRD Writing<span class="sep"></span></div>
-    <div class="marquee-item">Prototyping<span class="sep"></span></div>
-    <div class="marquee-item">React / JS<span class="sep"></span></div>
-    <div class="marquee-item">SQL & Python<span class="sep"></span></div>
-    <div class="marquee-item">A/B Testing<span class="sep"></span></div>
-    <div class="marquee-item">Figma<span class="sep"></span></div>
-    <div class="marquee-item">Competitive Analysis<span class="sep"></span></div>
-    <div class="marquee-item">Agile / Scrum<span class="sep"></span></div>
-    <div class="marquee-item">Roadmapping<span class="sep"></span></div>
-    <div class="marquee-item">Data Analytics<span class="sep"></span></div>
-  </div>
-</div>
-
-<!-- ABOUT -->
-<section id="about" class="section">
+<!-- FEATURED CASE STUDY -->
+<section id="case-study" class="section-sm">
   <div class="wrap">
-    <div class="section-label reveal">About</div>
-    <div class="about-grid">
-      <div>
-        <h2 class="section-title reveal">I care about what failure <em>feels like</em> to the person waiting on the solution.</h2>
-        <p class="about-text reveal">I studied media analytics and product strategy, then moved from campaign data into product. At <strong>Marketeq Digital</strong> I owned roadmaps, led cross-functional sprints, and built internal dashboards. At <strong>PHD Media</strong> I analyzed campaigns across channels and translated findings into product recommendations.</p>
-        <p class="about-text reveal">Now I build full working prototypes — from PRDs and user personas to clickable React apps — because I believe the best way to test an idea is to build it.</p>
-        <div class="about-quote reveal">"The interesting question always sits before the data: what should we build, and for whom?"</div>
+    <div class="label reveal">Featured Case Study</div>
+    <div class="section-title reveal">I don't just list projects. Here's how I actually think.</div>
+    <div class="section-sub reveal">This is ApplyBright — from the initial observation to a working prototype. The same process drives every project below.</div>
+
+    <div class="case-study reveal">
+      <div class="cs-header">
+        <div class="cs-tag">APPLYBRIGHT — AI CAREER COACH</div>
+        <div class="cs-title">New grads send 50+ identical applications and hear nothing. The problem isn't effort — it's that nobody tells them what's wrong.</div>
+        <div class="cs-subtitle" style="margin-top:12px;">I designed and coded a personalized AI coaching tool that reviews resumes, tailors job search strategy, and runs mock interviews — because generic career advice fails the people who need help most.</div>
       </div>
-      <div>
-        <div class="section-label reveal" style="margin-bottom:24px">My process</div>
-        <div class="approach-grid">
-          <div class="approach-card reveal"><div class="approach-num">01</div><h4>Find the pain</h4><p>User interviews, competitive analysis, data mining for real friction</p></div>
-          <div class="approach-card reveal reveal-d1"><div class="approach-num">02</div><h4>Define the journey</h4><p>User flows, personas, PRDs that align eng + design + biz</p></div>
-          <div class="approach-card reveal reveal-d2"><div class="approach-num">03</div><h4>Prototype & test</h4><p>Working React prototypes, not static mockups — then test with users</p></div>
-          <div class="approach-card reveal reveal-d3"><div class="approach-num">04</div><h4>Measure & ship</h4><p>Define metrics, run A/B tests, track impact with SQL & Python</p></div>
+      <div class="cs-body">
+        <div class="cs-col">
+          <div class="cs-col-label">The Problem</div>
+          <p>I watched classmates apply to 50+ roles with the same generic resume. Career centers gave one-size-fits-all advice. The gap: no one told them specifically what was wrong with <em>their</em> approach — which roles fit their background, which resume bullets were weak, or how to prep for specific companies.</p>
+        </div>
+        <div class="cs-col">
+          <div class="cs-col-label">My Process</div>
+          <ul>
+            <li><strong>Research:</strong> Interviewed 12 recent grads about their job search pain points</li>
+            <li><strong>Personas:</strong> Built 3 user personas (career-changer, new grad, international student)</li>
+            <li><strong>PRD:</strong> Wrote a full product requirements doc with user stories and prioritized features using RICE</li>
+            <li><strong>Prototype:</strong> Built a working React app with 6 screens — resume upload, AI analysis, tailored job matches, interview prep</li>
+          </ul>
         </div>
       </div>
+      <div class="cs-body">
+        <div class="cs-col">
+          <div class="cs-col-label">Key Decisions & Tradeoffs</div>
+          <ul>
+            <li><strong>AI-first vs. template-first:</strong> Chose AI analysis over templates because user research showed generic templates were the core frustration</li>
+            <li><strong>Scope:</strong> Cut social features (peer review, networking) to ship a focused MVP — coaching is personal, not social</li>
+            <li><strong>Trust:</strong> Added a "why this suggestion" explainer on every AI recommendation to build user confidence</li>
+          </ul>
+        </div>
+        <div class="cs-col">
+          <div class="cs-col-label">What I'd Do Differently</div>
+          <p>I'd add a feedback loop — tracking which AI suggestions users actually apply, so the model improves over time. I'd also run a cohort test: does personalized coaching measurably increase interview rates vs. a control group using traditional resources? The prototype validates the UX, but proving ROI requires a live experiment.</p>
+        </div>
+      </div>
+      <div class="cs-metrics">
+        <div class="cs-metric"><div class="cs-metric-num">12</div><div class="cs-metric-label">User interviews conducted</div></div>
+        <div class="cs-metric"><div class="cs-metric-num">3</div><div class="cs-metric-label">Personas created</div></div>
+        <div class="cs-metric"><div class="cs-metric-num">6</div><div class="cs-metric-label">Screens prototyped in React</div></div>
+      </div>
+      <div class="cs-footer">
+        <span style="font-size:13px;color:var(--muted)">Full PRD, personas, and user flows available on request</span>
+        <a href="https://kareenagandhi.github.io/prototype.html" class="cs-footer-link" target="_blank">View working prototype →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE PROJECTS -->
+<section class="section-sm">
+  <div class="wrap">
+    <div class="label reveal">More Work</div>
+    <div class="section-title reveal">Each project follows the same rigor.</div>
+    <div class="section-sub reveal">Problem → Research → PRD → Working prototype. Every one has a full case study behind it.</div>
+    <div class="project-grid">
+
+      <div class="project-card reveal">
+        <div class="pc-top">
+          <div class="pc-tag coral">QUICK COMMERCE</div>
+          <div class="pc-title">ZipBasket — 10-Minute Grocery Delivery</div>
+          <p class="pc-desc">Users abandon carts when ETAs are vague. I built a 3-step checkout with real-time tracking and sub-10-minute delivery promise to solve the confidence gap.</p>
+          <a href="https://kareenagandhi.github.io/quick-commerce-app.html" class="pc-link" target="_blank">View prototype →</a>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-insight-label">Key Decision</div>
+          <div class="pc-insight">Showed live courier location from the moment of order, not just "out for delivery" — user research showed uncertainty, not speed, was the real blocker.</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal r1">
+        <div class="pc-top">
+          <div class="pc-tag teal">PERSONAL FINANCE</div>
+          <div class="pc-title">ClearLedger — Finance Dashboard</div>
+          <p class="pc-desc">People who avoid their finances need a gentle entry point, not more data. Designed a dashboard that leads with "you're okay" before showing the numbers.</p>
+          <a href="https://kareenagandhi.github.io/clearledger.html" class="pc-link" target="_blank">View prototype →</a>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-insight-label">Key Decision</div>
+          <div class="pc-insight">Opened with an emotional health score, not a balance — because the problem isn't information, it's avoidance driven by anxiety.</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal r2">
+        <div class="pc-top">
+          <div class="pc-tag purple">WELLNESS</div>
+          <div class="pc-title">VitalMind — Daily Check-In App</div>
+          <p class="pc-desc">Emotion tracking apps fail because they feel like homework. Made check-ins take 15 seconds with emoji-first input and contextual nudges.</p>
+          <a href="https://kareenagandhi.github.io/vitalmind-mobile.html" class="pc-link" target="_blank">View prototype →</a>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-insight-label">Key Decision</div>
+          <div class="pc-insight">Cut journaling from MVP — user interviews showed people wanted to log a feeling, not write about it. Added journaling as an optional expansion.</div>
+        </div>
+      </div>
+
+      <div class="project-card reveal r3">
+        <div class="pc-top">
+          <div class="pc-tag" style="color:var(--accent)">GROUP FINANCE</div>
+          <div class="pc-title">ChipIn — Pre-Funded Trip Wallet</div>
+          <p class="pc-desc">Splitwise tracks what you owe after spending. ChipIn flips it: everyone pools money before the trip and pays from a shared fund. No bank linking — one-time payment gateways only.</p>
+        </div>
+        <div class="pc-bottom">
+          <div class="pc-insight-label">Key Decision</div>
+          <div class="pc-insight">No stored bank details — only Venmo, Zelle, UPI, Apple Pay, Google Pay, and card for one-time contributions. Trust comes from transparency, not financial integration.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience" class="section" style="background:rgba(255,255,255,0.01)">
+<section id="experience" class="section section-alt">
   <div class="wrap">
-    <div class="section-label reveal">Experience</div>
-    <h2 class="section-title reveal">From data to product — each role<br>sharpened a different lens.</h2>
-    <div class="section-sub reveal">I've been both the person reading the dashboard and the person who built it. That dual view shapes how I think about what to build next.</div>
-    <div class="exp-cards">
-      <div class="exp-card reveal">
+    <div class="label reveal">Experience</div>
+    <div class="section-title reveal">I've been both the person reading the dashboard and the one who built it.</div>
+    <div class="section-sub reveal">That dual perspective — data analyst turned product manager — shapes how I think about what to build and how to measure it.</div>
+    <div class="exp-list reveal">
+      <div class="exp-row">
         <div class="exp-left"><div class="exp-year">2026</div><div class="exp-company">Marketeq Digital</div><div class="exp-role">Product Manager Intern</div></div>
         <div class="exp-right">
-          <ul class="exp-highlights">
-            <li>Led product strategy for digital marketing platform, owning roadmaps and cross-functional sprints</li>
-            <li>Built internal dashboards that reduced client reporting time by 40%</li>
-            <li>Conducted competitive analysis and stakeholder interviews to drive feature prioritization</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">Product strategy</span><span class="exp-tag">Roadmapping</span><span class="exp-tag">Data analytics</span><span class="exp-tag">Sprint planning</span><span class="exp-tag">Stakeholder mgmt</span></div>
+          <p class="exp-desc">Owned product roadmap for a contractor marketplace operating in 30+ countries. Led cross-functional sprints, ran daily squad calls, and conducted internal user testing. Built dashboards that turned scattered campaign data into actionable product decisions.</p>
+          <div class="exp-impact">Reduced client reporting time by 40% through internal dashboards</div>
+          <div class="exp-tags"><span class="exp-tag">Product strategy</span><span class="exp-tag">Roadmapping</span><span class="exp-tag">Jira</span><span class="exp-tag">User testing</span><span class="exp-tag">Sprint planning</span><span class="exp-tag">Stakeholder management</span></div>
         </div>
       </div>
-      <div class="exp-card reveal">
+      <div class="exp-row">
         <div class="exp-left"><div class="exp-year">2024 — 2025</div><div class="exp-company">PHD Media</div><div class="exp-role">Project Manager</div></div>
         <div class="exp-right">
-          <ul class="exp-highlights">
-            <li>Analyzed campaign performance across channels, built data models in Python and SQL</li>
-            <li>Managed multi-million dollar media budgets and cross-team deliverables</li>
-            <li>Created automated reporting pipelines saving 10+ hours per week</li>
-          </ul>
-          <div class="exp-tags"><span class="exp-tag">SQL & Python</span><span class="exp-tag">Data analysis</span><span class="exp-tag">Campaign optimization</span><span class="exp-tag">Reporting</span><span class="exp-tag">Budget management</span></div>
+          <p class="exp-desc">Analyzed campaign performance across channels, built data models in Python and SQL, managed multi-million dollar media budgets, and translated analytics into product recommendations for clients.</p>
+          <div class="exp-impact">Built automated reporting pipelines saving 10+ hours/week</div>
+          <div class="exp-tags"><span class="exp-tag">SQL & Python</span><span class="exp-tag">Data analysis</span><span class="exp-tag">Campaign analytics</span><span class="exp-tag">Budget management</span><span class="exp-tag">Reporting automation</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work" class="section">
+<!-- PRODUCT THINKING -->
+<section class="section">
   <div class="wrap">
-    <div class="section-label reveal">Selected Work</div>
-    <h2 class="section-title reveal">Products I designed, wrote the PRD for,<br>and <span style="color:var(--accent)">coded myself.</span></h2>
-    <div class="section-sub reveal">Each project starts with a real user problem and ends with a working clickable prototype I built in React.</div>
-    <div class="projects">
-
-      <div class="project project-1 reveal">
-        <div class="project-num">PROJECT 01</div>
-        <div class="project-grid">
-          <div>
-            <h3>ApplyBright<br>AI Career Coach</h3>
-            <p class="question">How might new grads get personalized job search guidance instead of generic tips?</p>
-            <a href="https://kareenagandhi.github.io/prototype.html" class="project-btn" target="_blank">View prototype →</a>
-          </div>
-          <div class="project-insight">
-            <div class="insight-label">The user moment</div>
-            <div class="insight-text">A fresh grad sends 50 applications with the same resume and hears nothing back.</div>
-            <div class="insight-metric">Measuring: Time to first interview from signup</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="project project-2 reveal">
-        <div class="project-num">PROJECT 02</div>
-        <div class="project-grid">
-          <div>
-            <h3>ZipBasket<br>10-Min Grocery</h3>
-            <p class="question">How might someone who needs groceries now get them without the anxiety of vague delivery ETAs?</p>
-            <a href="https://kareenagandhi.github.io/quick-commerce-app.html" class="project-btn" target="_blank">View prototype →</a>
-          </div>
-          <div class="project-insight">
-            <div class="insight-label">The user moment</div>
-            <div class="insight-text">A user adds items to cart but abandons when delivery says "45-90 minutes."</div>
-            <div class="insight-metric">Measuring: Cart-to-checkout completion rate</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="project project-3 reveal">
-        <div class="project-num">PROJECT 03</div>
-        <div class="project-grid">
-          <div>
-            <h3>ClearLedger<br>Finance Dashboard</h3>
-            <p class="question">How might someone who avoids their finances get a clear, honest picture without the overwhelm?</p>
-            <a href="https://kareenagandhi.github.io/clearledger.html" class="project-btn" target="_blank">View prototype →</a>
-          </div>
-          <div class="project-insight">
-            <div class="insight-label">The user moment</div>
-            <div class="insight-text">A user opens their banking app, sees a low balance, and closes it immediately.</div>
-            <div class="insight-metric">Measuring: Weekly active opens of the dashboard</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="project project-4 reveal">
-        <div class="project-num">PROJECT 04</div>
-        <div class="project-grid">
-          <div>
-            <h3>VitalMind<br>Wellness App</h3>
-            <p class="question">How might daily emotional check-ins become a habit instead of another forgotten app?</p>
-            <a href="https://kareenagandhi.github.io/vitalmind-mobile.html" class="project-btn" target="_blank">View prototype →</a>
-          </div>
-          <div class="project-insight">
-            <div class="insight-label">The user moment</div>
-            <div class="insight-text">Someone feels off but can't name why — and there's no low-friction way to process it.</div>
-            <div class="insight-metric">Measuring: 7-day check-in streak rate</div>
-          </div>
-        </div>
-      </div>
-
+    <div class="label reveal">Product Thinking</div>
+    <div class="section-title reveal">I study how other products make decisions.</div>
+    <div class="section-sub reveal">Breaking down what works, what fails, and what I'd ship differently.</div>
+    <div class="td-list">
+      <div class="td-item reveal"><div><div class="td-name">Splitwise</div></div><div class="td-desc">Analyzed group expense flow, payment settlement UX, and trust mechanics. Found 3 friction points in the split creation flow — especially around uneven splits and recurring expenses.</div></div>
+      <div class="td-item reveal"><div><div class="td-name">Duolingo</div></div><div class="td-desc">Deconstructed the gamification engine: streak mechanics, XP systems, social leaderboards. Brilliant at retention — the open question is how much each return actually teaches vs. just keeping the streak alive.</div></div>
+      <div class="td-item reveal"><div><div class="td-name">Notion</div></div><div class="td-desc">Examined the modular block system and workspace collaboration. The flexibility that makes power users love it is the same thing that makes onboarding brutal for new users. Classic PM tension.</div></div>
     </div>
   </div>
 </section>
 
-<!-- TEARDOWNS -->
-<section id="teardowns" class="section" style="background:rgba(255,255,255,0.01)">
+<!-- ABOUT -->
+<section id="about" class="section section-alt">
   <div class="wrap">
-    <div class="section-label reveal">Product Thinking</div>
-    <h2 class="section-title reveal">How I break down products<br>that already exist.</h2>
-    <div class="section-sub reveal">Deconstructing what works, what doesn't, and what I'd change.</div>
-    <div class="td-grid">
-      <div class="td-card reveal"><div class="td-emoji">💸</div><h4>Splitwise</h4><p>Analyzed group expense tracking, payment settlement UX, and trust in financial sharing. Found 3 friction points in the split creation flow.</p><a href="#" class="td-link">Read teardown →</a></div>
-      <div class="td-card reveal reveal-d1"><div class="td-emoji">🦉</div><h4>Duolingo</h4><p>Deconstructed the gamification engine: streak mechanics, XP systems, social leaderboards. Great at retention — the question is how much each return teaches.</p><a href="#" class="td-link">Read teardown →</a></div>
-      <div class="td-card reveal reveal-d2"><div class="td-emoji">📝</div><h4>Notion</h4><p>Examined modular block system and workspace collaboration. Analyzed how flexibility creates both power and onboarding friction.</p><a href="#" class="td-link">Read teardown →</a></div>
-    </div>
-    <div class="also-section reveal">
-      <div class="tag">ALSO BUILT</div>
-      <h4>ChipIn — Pre-funded Group Trip Wallet</h4>
-      <p>Friends pool money before a trip and pay shared expenses from a common fund — no bank linking required. Built with React and payment gateway integration.</p>
+    <div class="label reveal">About</div>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title reveal">The interesting question always sits <em>before</em> the data.</h2>
+        <p class="about-text reveal">I started in media analytics — turning campaign numbers into recommendations. But I kept noticing that the most impactful question wasn't "what does the data say?" It was <strong>"what should we build, and for whom?"</strong></p>
+        <p class="about-text reveal">That pulled me into product. Now I go end-to-end: I do the user research, write the PRD, design the user flows, and <strong>code the working prototype in React</strong>. Not because a PM needs to code — but because building it yourself is the fastest way to find out what's wrong with your assumptions.</p>
+        <div class="about-quote reveal">"I care about what failure feels like to the person waiting on the solution."</div>
+      </div>
+      <div>
+        <div class="label reveal" style="margin-top:8px">How I work</div>
+        <div class="about-method">
+          <div class="method-step reveal"><div class="method-num">01</div><div><h4>Find the pain point</h4><p>User interviews, competitive analysis, data mining for real friction — not assumed problems</p></div></div>
+          <div class="method-step reveal r1"><div class="method-num">02</div><div><h4>Define the journey</h4><p>User flows, personas, PRDs that align engineering, design, and business goals</p></div></div>
+          <div class="method-step reveal r2"><div class="method-num">03</div><div><h4>Prototype & test</h4><p>Working React apps with real interactions, tested with actual users — not static mockups</p></div></div>
+          <div class="method-step reveal r3"><div class="method-num">04</div><div><h4>Measure & iterate</h4><p>Define success metrics, run experiments, track impact with SQL and Python</p></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -451,51 +409,59 @@ footer{padding:32px;border-top:1px solid rgba(255,255,255,0.04)}
 <!-- SKILLS -->
 <section id="skills" class="section">
   <div class="wrap">
-    <div class="section-label reveal">Skills & Tools</div>
-    <h2 class="section-title reveal">What I bring to the table.</h2>
-    <div class="skills-layout">
-      <div>
-        <div class="skill-group reveal">
-          <h4>Product & Strategy</h4>
-          <div class="skill-list">
-            <div class="skill-bar" style="--fill:95%"><span>PRD documentation</span></div>
-            <div class="skill-bar" style="--fill:90%"><span>Requirement gathering</span></div>
-            <div class="skill-bar" style="--fill:88%"><span>Product research & competitive analysis</span></div>
-            <div class="skill-bar" style="--fill:92%"><span>Roadmapping & prioritization</span></div>
-            <div class="skill-bar" style="--fill:85%"><span>Agile / Scrum</span></div>
-            <div class="skill-bar" style="--fill:87%"><span>Stakeholder management</span></div>
-          </div>
-        </div>
+    <div class="label reveal">Skills & Tools</div>
+    <div class="section-title reveal">What I bring to the team.</div>
+    <div class="section-sub reveal"></div>
+    <div class="skill-cols reveal">
+      <div class="skill-col">
+        <h4>Product & Strategy</h4>
+        <ul>
+          <li>PRD documentation</li>
+          <li>User research & personas</li>
+          <li>Competitive analysis</li>
+          <li>Roadmapping & prioritization</li>
+          <li>Agile / Scrum</li>
+          <li>Stakeholder management</li>
+          <li>RICE / MoSCoW frameworks</li>
+        </ul>
       </div>
-      <div>
-        <div class="skill-group reveal">
-          <h4>Engineering & Analytics</h4>
-          <div class="skill-list">
-            <div class="skill-bar" style="--fill:85%"><span>React / JSX</span></div>
-            <div class="skill-bar" style="--fill:88%"><span>HTML / CSS / JavaScript</span></div>
-            <div class="skill-bar" style="--fill:80%"><span>SQL & Python</span></div>
-            <div class="skill-bar" style="--fill:82%"><span>Data analysis & A/B testing</span></div>
-            <div class="skill-bar" style="--fill:85%"><span>Figma & prototyping</span></div>
-            <div class="skill-bar" style="--fill:78%"><span>AI & LLM APIs</span></div>
-          </div>
-        </div>
+      <div class="skill-col">
+        <h4>Engineering & Design</h4>
+        <ul>
+          <li>React / JSX</li>
+          <li>HTML / CSS / JavaScript</li>
+          <li>Figma</li>
+          <li>Mobile-first prototyping</li>
+          <li>AI & LLM APIs</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Data & Analytics</h4>
+        <ul>
+          <li>SQL</li>
+          <li>Python</li>
+          <li>Google Analytics</li>
+          <li>A/B testing</li>
+          <li>Data modeling</li>
+          <li>Automated reporting</li>
+        </ul>
       </div>
     </div>
-    <div class="cert-box reveal"><strong>Certifications:</strong> Product Management Job Simulation · Project Management Certification</div>
+    <div style="margin-top:40px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:14px;color:var(--muted)" class="reveal"><strong style="color:var(--fg)">Certifications:</strong> Product Management Job Simulation · Project Management Certification</div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2 class="contact-heading reveal">Let's build something<br><span class="gradient">meaningful</span> together.</h2>
-    <p class="contact-sub reveal">I'm looking for PM, Product Engineer, and Analyst roles where I can own problems end-to-end.</p>
+    <h2 class="reveal">Let's build something <em>meaningful.</em></h2>
+    <p class="contact-sub reveal">Looking for PM, Product Engineer, and Analyst roles where I can own problems end-to-end.</p>
     <a href="mailto:Kareena.g7788@gmail.com" class="contact-email reveal">Kareena.g7788@gmail.com</a><br><br>
     <div class="contact-btns reveal">
-      <a href="mailto:Kareena.g7788@gmail.com" class="btn-primary">Write to me</a>
-      <a href="#" class="btn-outline" onclick="navigator.clipboard.writeText('Kareena.g7788@gmail.com');this.textContent='Copied!';setTimeout(()=>{this.textContent='Copy email'},1500);return false">Copy email</a>
-      <a href="https://linkedin.com/in/kareenagandhi/" class="btn-outline" target="_blank">LinkedIn ↗</a>
-      <a href="https://github.com/KGOMG" class="btn-outline" target="_blank">GitHub ↗</a>
+      <a href="mailto:Kareena.g7788@gmail.com" class="btn btn-primary">Write to me</a>
+      <a href="#" class="btn" onclick="navigator.clipboard.writeText('Kareena.g7788@gmail.com');this.textContent='Copied!';setTimeout(()=>{this.textContent='Copy email'},1500);return false">Copy email</a>
+      <a href="https://linkedin.com/in/kareenagandhi/" class="btn" target="_blank">LinkedIn ↗</a>
     </div>
   </div>
 </section>
@@ -512,60 +478,22 @@ footer{padding:32px;border-top:1px solid rgba(255,255,255,0.04)}
 </footer>
 
 <script>
-// Scroll progress
-window.addEventListener('scroll',()=>{
-  const h=document.documentElement.scrollHeight-window.innerHeight;
-  document.getElementById('scrollBar').style.width=(window.scrollY/h*100)+'%';
-});
+// Nav
+let lastY=0;const nav=document.getElementById('nav');
+const navLinks=document.querySelectorAll('.nav-links a:not(.nav-cta)');
+const sects=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{const y=window.scrollY;nav.style.transform=y>lastY&&y>100?'translateY(-100%)':'translateY(0)';lastY=y;let c='';sects.forEach(s=>{if(y>=s.offsetTop-200)c=s.id});navLinks.forEach(a=>a.style.color=a.getAttribute('href')==='#'+c?'var(--fg)':'')});
 
-// Nav hide/show + active
-let lastY=0;
-const nav=document.getElementById('nav');
-const navLinks=document.querySelectorAll('.nav-links a');
-const sections=document.querySelectorAll('section[id]');
-window.addEventListener('scroll',()=>{
-  const y=window.scrollY;
-  nav.style.transform=y>lastY&&y>100?'translateY(-100%)':'translateY(0)';
-  lastY=y;
-  let cur='';
-  sections.forEach(s=>{if(y>=s.offsetTop-200)cur=s.id});
-  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
-});
-
-// Scroll reveal
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
-},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+// Reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:0.06,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-// Counter animation
-const counterObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const el=e.target;
-      const target=parseInt(el.dataset.count);
-      let current=0;
-      const step=()=>{current++;el.textContent=current;if(current<target)requestAnimationFrame(step)};
-      step();
-      counterObs.unobserve(el);
-    }
-  });
-},{threshold:0.5});
-document.querySelectorAll('[data-count]').forEach(el=>counterObs.observe(el));
-
-// Skill bars fill
-const skillObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('filled');skillObs.unobserve(e.target)}});
-},{threshold:0.3});
-document.querySelectorAll('.skill-bar').forEach(el=>skillObs.observe(el));
+// Counters
+const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.count);if(!t)return;let c=0;const run=()=>{c++;el.textContent=c;if(c<t)requestAnimationFrame(run)};run();cObs.unobserve(el)}})},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
 
 // Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
-  });
-});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
 </script>
 </body>
 </html>
