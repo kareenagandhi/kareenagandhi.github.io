@@ -40,6 +40,37 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .mob-overlay a{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--fg)}
 .mob-overlay .mob-x{position:absolute;top:20px;right:28px;background:none;border:1px solid var(--border);padding:8px 18px;border-radius:999px;font:13px/1 'Inter',sans-serif;cursor:pointer}
 
+/* THEMES */
+[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--accent:#f97316;--accent-light:#fb923c;--surface:#1e293b;--border:rgba(226,232,240,0.1)}
+[data-theme="dark"] nav{background:rgba(15,23,42,0.9)}
+[data-theme="dark"] .mob-overlay{background:var(--bg)}
+[data-theme="dark"] .marquee-wrap{background:var(--surface)}
+[data-theme="dark"] .tl-card-val,[data-theme="dark"] .pc-insight,[data-theme="dark"] .exp-desc{color:#cbd5e1}
+[data-theme="dark"] .phone-frame{background:#1e293b;border-color:#334155}
+[data-theme="dark"] .ph-card-title{background:#334155}[data-theme="dark"] .ph-card-body,[data-theme="dark"] .ph-row,[data-theme="dark"] .tl-mini-row{background:#334155}
+[data-theme="dark"] .nav-avail{background:rgba(16,185,129,0.15)}
+[data-theme="mint"]{--bg:#ecfdf5;--fg:#064e3b;--muted:#6b8f71;--accent:#059669;--accent-light:#34d399;--surface:#f0fdf9;--border:rgba(6,78,59,0.1)}
+[data-theme="mint"] nav{background:rgba(236,253,245,0.9)}
+[data-theme="mint"] .mob-overlay{background:var(--bg)}
+[data-theme="mint"] .marquee-wrap{background:var(--surface)}
+[data-theme="mint"] .tl-card-val,[data-theme="mint"] .pc-insight,[data-theme="mint"] .exp-desc{color:#1a4a3a}
+
+/* AVAILABLE BADGE */
+.nav-avail{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#059669;background:rgba(16,185,129,0.1);padding:4px 12px;border-radius:999px;letter-spacing:0.02em}
+.nav-avail .avail-dot{width:6px;height:6px;border-radius:50%;background:#059669;animation:pulse 2s ease infinite}
+
+/* THEME PICKER */
+.theme-pick{display:flex;gap:6px;align-items:center;margin-left:8px}
+.theme-pick button{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all 0.2s;padding:0}
+.theme-pick button:hover,.theme-pick button.active{border-color:var(--fg);transform:scale(1.2)}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;background:var(--surface)}
+.marquee-track{display:flex;gap:40px;animation:scroll 20s linear infinite;width:max-content}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--fg);letter-spacing:-0.01em}
+.marquee-item span{color:var(--accent);font-size:18px}
+
 /* HERO */
 .hero{padding:180px 28px 100px;position:relative}
 .hero-label{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(224,93,54,0.08);color:var(--accent);font-size:12px;font-weight:600;letter-spacing:0.03em;margin-bottom:28px}
@@ -249,13 +280,18 @@ footer{padding:28px;border-top:1px solid var(--border)}
 <nav id="nav">
   <div class="nav-inner">
     <a href="#" class="nav-name">Kareena Gandhi</a>
+    <div class="nav-avail"><span class="avail-dot"></span>Available for hire</div>
     <div class="nav-links">
       <a href="#case-study">Work</a>
       <a href="#shipped">Build Log</a>
       <a href="#experience">Experience</a>
-      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#contact" class="nav-cta">Get in touch</a>
+      <div class="theme-pick" title="Pick a vibe">
+        <button style="background:#fafafa;box-shadow:inset 0 0 0 1px #ddd" onclick="setTheme('light')" class="active"></button>
+        <button style="background:#0f172a" onclick="setTheme('dark')"></button>
+        <button style="background:#ecfdf5" onclick="setTheme('mint')"></button>
+      </div>
     </div>
     <button class="nav-mob" onclick="document.getElementById('mob').classList.add('open')">Menu</button>
   </div>
@@ -290,6 +326,28 @@ footer{padding:28px;border-top:1px solid var(--border)}
     </div>
   </div>
 </section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>◆</span> 5 Epics Shipped at Marketeq</div>
+    <div class="marquee-item"><span>◆</span> 40% Reporting Time Saved</div>
+    <div class="marquee-item"><span>◆</span> 30+ Countries Served</div>
+    <div class="marquee-item"><span>◆</span> 4 Product Prototypes Built</div>
+    <div class="marquee-item"><span>◆</span> End-to-End: Research → PRD → Code</div>
+    <div class="marquee-item"><span>◆</span> CEO-Level Presentations</div>
+    <div class="marquee-item"><span>◆</span> 3 Product Teardowns</div>
+    <div class="marquee-item"><span>◆</span> Cal State East Bay</div>
+    <div class="marquee-item"><span>◆</span> 5 Epics Shipped at Marketeq</div>
+    <div class="marquee-item"><span>◆</span> 40% Reporting Time Saved</div>
+    <div class="marquee-item"><span>◆</span> 30+ Countries Served</div>
+    <div class="marquee-item"><span>◆</span> 4 Product Prototypes Built</div>
+    <div class="marquee-item"><span>◆</span> End-to-End: Research → PRD → Code</div>
+    <div class="marquee-item"><span>◆</span> CEO-Level Presentations</div>
+    <div class="marquee-item"><span>◆</span> 3 Product Teardowns</div>
+    <div class="marquee-item"><span>◆</span> Cal State East Bay</div>
+  </div>
+</div>
 
 <!-- FEATURED CASE STUDY -->
 <section id="case-study" class="section-sm">
@@ -861,6 +919,16 @@ document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
 
 // Timeline toggle
 function toggleTl(el){el.classList.toggle('active')}
+
+// Theme picker
+function setTheme(t){
+  if(t==='light'){document.documentElement.removeAttribute('data-theme')}
+  else{document.documentElement.setAttribute('data-theme',t)}
+  document.querySelectorAll('.theme-pick button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  try{localStorage.setItem('kg-theme',t)}catch(e){}
+}
+try{const st=localStorage.getItem('kg-theme');if(st&&st!=='light'){document.documentElement.setAttribute('data-theme',st);document.querySelectorAll('.theme-pick button').forEach(b=>b.classList.remove('active'))}}catch(e){}
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
