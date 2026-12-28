@@ -101,6 +101,30 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all 0.3s cubic-bezier(0.16,1,0.3,1)}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.08);border-color:rgba(79,70,229,0.2)}
+.pc-visual{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pc-visual.coral-bg{background:linear-gradient(135deg,#fef2f2,#fee2e2)}
+.pc-visual.teal-bg{background:linear-gradient(135deg,#f0fdfa,#ccfbf1)}
+.pc-visual.purple-bg{background:linear-gradient(135deg,#eef2ff,#e0e7ff)}
+.pc-visual.indigo-bg{background:linear-gradient(135deg,#eef2ff,#e8e6ff)}
+.app-mockup{width:100px;height:100px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 8px 32px rgba(0,0,0,0.1),0 2px 8px rgba(0,0,0,0.06);position:relative;z-index:2}
+.app-mockup.coral-app{background:linear-gradient(145deg,#ef4444,#dc2626)}
+.app-mockup.teal-app{background:linear-gradient(145deg,#14b8a6,#0d9488)}
+.app-mockup.purple-app{background:linear-gradient(145deg,#8b5cf6,#7c3aed)}
+.app-mockup.indigo-app{background:linear-gradient(145deg,#6366f1,#4f46e5)}
+.app-name-label{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;letter-spacing:0.04em;color:var(--fg);opacity:0.5;white-space:nowrap}
+.phone-frame{width:140px;height:260px;border-radius:24px;background:#fff;border:2px solid #e5e7eb;box-shadow:0 8px 32px rgba(0,0,0,0.1);position:relative;overflow:hidden;z-index:2}
+.phone-notch{width:60px;height:6px;border-radius:3px;background:#e5e7eb;position:absolute;top:8px;left:50%;transform:translateX(-50%)}
+.phone-screen{position:absolute;top:20px;left:4px;right:4px;bottom:4px;border-radius:0 0 20px 20px;overflow:hidden;display:flex;flex-direction:column}
+.phone-status{height:18px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:7px;font-weight:600;color:#fff}
+.phone-nav{height:28px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;letter-spacing:0.03em}
+.phone-body{flex:1;padding:6px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.ph-row{height:6px;border-radius:3px;background:#f3f4f6}
+.ph-row.short{width:60%}
+.ph-row.accent{background:currentColor;opacity:0.2}
+.ph-card{border-radius:6px;padding:6px;border:1px solid #f3f4f6}
+.ph-card-title{height:5px;width:50%;border-radius:2px;background:#e5e7eb;margin-bottom:4px}
+.ph-card-body{height:4px;border-radius:2px;background:#f3f4f6}
+.ph-btn{height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:700;color:#fff;margin-top:auto}
 .pc-top{padding:36px 32px 28px}
 .pc-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px}
 .pc-tag.coral{color:#ef4444}.pc-tag.teal{color:#0d9488}.pc-tag.purple{color:var(--accent)}
@@ -241,6 +265,15 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <div class="section-sub reveal">This is ApplyBright — from the initial observation to a working prototype. The same process drives every project below.</div>
 
     <div class="case-study reveal">
+      <div style="height:200px;background:linear-gradient(135deg,#eef2ff,#e0e7ff);display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
+        <div class="app-mockup indigo-app" style="width:80px;height:80px;border-radius:20px;font-size:32px">🎯</div>
+        <div style="z-index:2">
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;color:var(--fg)">ApplyBright</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">AI-Powered Career Coach</div>
+        </div>
+        <div style="position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;border-radius:50%;background:rgba(79,70,229,0.06)"></div>
+        <div style="position:absolute;left:-30px;top:-30px;width:80px;height:80px;border-radius:50%;background:rgba(79,70,229,0.04)"></div>
+      </div>
       <div class="cs-header">
         <div class="cs-tag">APPLYBRIGHT — AI CAREER COACH</div>
         <div class="cs-title">New grads send 50+ identical applications and hear nothing. The problem isn't effort — it's that nobody tells them what's wrong.</div>
@@ -295,6 +328,15 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <div class="section-title reveal">What I shipped at Marketeq — with real constraints, real stakeholders, and real users.</div>
     <div class="section-sub reveal">Side projects show initiative. Real work shows how you operate under pressure.</div>
     <div class="case-study reveal">
+      <div style="height:200px;background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
+        <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(145deg,#3b82f6,#2563eb);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 32px rgba(0,0,0,0.3)">🌐</div>
+        <div style="z-index:2">
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;color:#fff">Marketeq Digital</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px">Global Contractor Marketplace · 30+ Countries</div>
+        </div>
+        <div style="position:absolute;right:-20px;bottom:-20px;width:160px;height:160px;border-radius:50%;background:rgba(59,130,246,0.1)"></div>
+        <div style="position:absolute;left:-40px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(59,130,246,0.06)"></div>
+      </div>
       <div class="cs-header">
         <div class="cs-tag">MARKETEQ DIGITAL — CONTRACTOR MARKETPLACE (30+ COUNTRIES)</div>
         <div class="cs-title">Contractors couldn't see how much they'd earned or when they'd get paid. That ambiguity was driving churn on a global marketplace.</div>
@@ -352,6 +394,23 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <div class="project-grid">
 
       <div class="project-card reveal">
+        <div class="pc-visual coral-bg">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-status" style="background:#ef4444">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#ef4444">ZipBasket</div>
+              <div class="phone-body" style="color:#ef4444">
+                <div class="ph-row short accent"></div>
+                <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
+                <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
+                <div class="ph-row"></div>
+                <div class="ph-btn" style="background:#ef4444">Order Now</div>
+              </div>
+            </div>
+          </div>
+          <div class="app-name-label">ZipBasket</div>
+        </div>
         <div class="pc-top">
           <div class="pc-tag coral">QUICK COMMERCE</div>
           <div class="pc-title">ZipBasket — 10-Minute Grocery Delivery</div>
@@ -365,6 +424,23 @@ footer{padding:28px;border-top:1px solid var(--border)}
       </div>
 
       <div class="project-card reveal r1">
+        <div class="pc-visual teal-bg">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-status" style="background:#0d9488">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#0d9488">ClearLedger</div>
+              <div class="phone-body" style="color:#0d9488">
+                <div style="text-align:center;padding:6px 0"><div style="font-size:18px;font-weight:800;color:#0d9488">$2,840</div><div style="font-size:6px;color:#999;margin-top:1px">You're on track</div></div>
+                <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
+                <div class="ph-row"></div>
+                <div class="ph-row short"></div>
+                <div class="ph-btn" style="background:#0d9488">View Details</div>
+              </div>
+            </div>
+          </div>
+          <div class="app-name-label">ClearLedger</div>
+        </div>
         <div class="pc-top">
           <div class="pc-tag teal">PERSONAL FINANCE</div>
           <div class="pc-title">ClearLedger — Finance Dashboard</div>
@@ -378,6 +454,23 @@ footer{padding:28px;border-top:1px solid var(--border)}
       </div>
 
       <div class="project-card reveal r2">
+        <div class="pc-visual purple-bg">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-status" style="background:#7c3aed">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#7c3aed">VitalMind</div>
+              <div class="phone-body" style="color:#7c3aed">
+                <div style="text-align:center;padding:4px 0;font-size:7px;color:#999">How are you feeling?</div>
+                <div style="display:flex;justify-content:center;gap:6px;padding:4px 0;font-size:16px">😊 😐 😔 😤</div>
+                <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
+                <div class="ph-row"></div>
+                <div class="ph-btn" style="background:#7c3aed">Log Check-In</div>
+              </div>
+            </div>
+          </div>
+          <div class="app-name-label">VitalMind</div>
+        </div>
         <div class="pc-top">
           <div class="pc-tag purple">WELLNESS</div>
           <div class="pc-title">VitalMind — Daily Check-In App</div>
@@ -391,6 +484,22 @@ footer{padding:28px;border-top:1px solid var(--border)}
       </div>
 
       <div class="project-card reveal r3">
+        <div class="pc-visual indigo-bg">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-status" style="background:#4f46e5">9:41<span>●●●</span></div>
+              <div class="phone-nav" style="background:#4f46e5">ChipIn</div>
+              <div class="phone-body" style="color:#4f46e5">
+                <div style="text-align:center;padding:4px 0"><div style="font-size:7px;color:#999">Trip Pool</div><div style="font-size:16px;font-weight:800;color:#4f46e5">$1,250</div><div style="font-size:6px;color:#999">4 of 5 contributed</div></div>
+                <div class="ph-card"><div class="ph-card-title"></div><div class="ph-card-body"></div></div>
+                <div class="ph-row short"></div>
+                <div class="ph-btn" style="background:#4f46e5">Pay from Pool</div>
+              </div>
+            </div>
+          </div>
+          <div class="app-name-label">ChipIn</div>
+        </div>
         <div class="pc-top">
           <div class="pc-tag" style="color:var(--accent)">GROUP FINANCE</div>
           <div class="pc-title">ChipIn — Pre-Funded Trip Wallet</div>
