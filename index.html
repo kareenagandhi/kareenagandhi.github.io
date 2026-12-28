@@ -15,17 +15,18 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafafa;--fg:#0f172a;--muted:#64748b;--accent:#e05d36;--accent-light:#f07d5e;--surface:#fff;--border:rgba(15,23,42,0.08);--radius:16px;--sage:#0ea5e9;--terracotta:#e05d36;--clay:#8b5cf6;--olive:#0d9488}
+:root{--bg:#f0f4ff;--fg:#1a1a2e;--muted:#6b7280;--accent:#e07a5f;--accent-light:#f4a582;--surface:#fff;--border:rgba(26,26,46,0.08);--radius:16px;--sage:#7ec8e3;--terracotta:#e07a5f;--clay:#9b8ec4;--olive:#4db6ac;--sky-top:#c9e6ff;--sky-bottom:#f0f4ff;--cloud:#fff;--ghibli-green:#8fbc8f;--ghibli-pink:#f4a7bb}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;font-size:15px;line-height:1.65}
 ::selection{background:var(--accent);color:#fff}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:400px;background:linear-gradient(180deg,var(--sky-top),transparent);pointer-events:none;z-index:-1;opacity:0.5}
 h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background:rgba(250,250,250,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:transform 0.3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background:rgba(240,244,255,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:transform 0.3s}
 .nav-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
 .nav-name{font-family:'Instrument Serif',serif;font-size:20px}
 .nav-links{display:flex;gap:32px;align-items:center}
@@ -41,19 +42,45 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .mob-overlay .mob-x{position:absolute;top:20px;right:28px;background:none;border:1px solid var(--border);padding:8px 18px;border-radius:999px;font:13px/1 'Inter',sans-serif;cursor:pointer}
 
 /* THEMES */
-[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--accent:#f97316;--accent-light:#fb923c;--surface:#1e293b;--border:rgba(226,232,240,0.1)}
-[data-theme="dark"] nav{background:rgba(15,23,42,0.9)}
+[data-theme="dark"]{--bg:#16213e;--fg:#e2e8f0;--muted:#94a3b8;--accent:#f4a582;--accent-light:#f7c5a8;--surface:#1a2744;--border:rgba(226,232,240,0.08);--sky-top:#0f1b33;--sky-bottom:#16213e;--cloud:rgba(255,255,255,0.03)}
+[data-theme="dark"] nav{background:rgba(22,33,62,0.92)}
 [data-theme="dark"] .mob-overlay{background:var(--bg)}
 [data-theme="dark"] .marquee-wrap{background:var(--surface)}
 [data-theme="dark"] .tl-card-val,[data-theme="dark"] .pc-insight,[data-theme="dark"] .exp-desc{color:#cbd5e1}
-[data-theme="dark"] .phone-frame{background:#1e293b;border-color:#334155}
-[data-theme="dark"] .ph-card-title{background:#334155}[data-theme="dark"] .ph-card-body,[data-theme="dark"] .ph-row,[data-theme="dark"] .tl-mini-row{background:#334155}
+[data-theme="dark"] .phone-frame{background:#1a2744;border-color:#2a3a5c}
+[data-theme="dark"] .ph-card-title{background:#2a3a5c}[data-theme="dark"] .ph-card-body,[data-theme="dark"] .ph-row,[data-theme="dark"] .tl-mini-row{background:#2a3a5c}
 [data-theme="dark"] .nav-avail{background:rgba(16,185,129,0.15)}
-[data-theme="mint"]{--bg:#ecfdf5;--fg:#064e3b;--muted:#6b8f71;--accent:#059669;--accent-light:#34d399;--surface:#f0fdf9;--border:rgba(6,78,59,0.1)}
-[data-theme="mint"] nav{background:rgba(236,253,245,0.9)}
-[data-theme="mint"] .mob-overlay{background:var(--bg)}
-[data-theme="mint"] .marquee-wrap{background:var(--surface)}
-[data-theme="mint"] .tl-card-val,[data-theme="mint"] .pc-insight,[data-theme="mint"] .exp-desc{color:#1a4a3a}
+[data-theme="dark"] .hero-sky .cloud{background:rgba(255,255,255,0.04)}
+[data-theme="dark"] .hero-sky .star{display:block}
+[data-theme="dark"] .btn{background:var(--surface)}
+[data-theme="sunset"]{--bg:#fff5f0;--fg:#2d1b15;--muted:#8b6b5e;--accent:#e05d36;--accent-light:#f07d5e;--surface:#fff9f5;--border:rgba(45,27,21,0.08);--sky-top:#ffd9c4;--sky-bottom:#fff5f0}
+[data-theme="sunset"] nav{background:rgba(255,245,240,0.92)}
+[data-theme="sunset"] .mob-overlay{background:var(--bg)}
+[data-theme="sunset"] .hero-sky{background:linear-gradient(180deg,#ffd9c4 0%,#ffb8a0 30%,#ff9e7a 60%,#fff5f0 100%)}
+
+/* ANIMATED ILLUSTRATIONS */
+.hero-sky{position:absolute;inset:0;overflow:hidden;z-index:0;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bottom) 100%);pointer-events:none}
+.cloud{position:absolute;background:var(--cloud);border-radius:50%;opacity:0.6;filter:blur(1px)}
+.cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.c1{width:200px;height:60px;top:15%;animation:drift 35s linear infinite}.c1::before{width:100px;height:50px;top:-25px;left:30px}.c1::after{width:80px;height:40px;top:-15px;right:30px}
+.c2{width:160px;height:48px;top:30%;animation:drift 28s linear infinite;animation-delay:-10s}.c2::before{width:80px;height:40px;top:-20px;left:20px}.c2::after{width:60px;height:30px;top:-10px;right:20px}
+.c3{width:240px;height:68px;top:8%;animation:drift 42s linear infinite;animation-delay:-20s}.c3::before{width:120px;height:60px;top:-30px;left:40px}.c3::after{width:90px;height:45px;top:-18px;right:35px}
+.c4{width:120px;height:36px;top:45%;animation:drift 32s linear infinite;animation-delay:-5s;opacity:0.4}.c4::before{width:60px;height:30px;top:-15px;left:15px}
+@keyframes drift{0%{transform:translateX(-300px)}100%{transform:translateX(calc(100vw + 300px))}}
+.star{display:none;position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+.s1{top:10%;left:20%;animation-delay:0s}.s2{top:25%;left:60%;animation-delay:1s}.s3{top:5%;left:80%;animation-delay:0.5s}.s4{top:35%;left:40%;animation-delay:2s}.s5{top:15%;left:90%;animation-delay:1.5s}.s6{top:40%;left:15%;animation-delay:0.8s}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+
+/* FLOATING PARTICLES */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;opacity:0;animation:floatUp 8s ease-in infinite}
+.p1{width:6px;height:6px;background:var(--accent);left:10%;animation-delay:0s;bottom:-10px}
+.p2{width:4px;height:4px;background:var(--clay);left:30%;animation-delay:2s;bottom:-10px}
+.p3{width:5px;height:5px;background:var(--sage);left:50%;animation-delay:4s;bottom:-10px}
+.p4{width:3px;height:3px;background:var(--ghibli-pink);left:70%;animation-delay:1s;bottom:-10px}
+.p5{width:5px;height:5px;background:var(--accent);left:85%;animation-delay:3s;bottom:-10px}
+.p6{width:4px;height:4px;background:var(--ghibli-green);left:45%;animation-delay:5s;bottom:-10px}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:0.6}90%{opacity:0.3}100%{transform:translateY(-100vh) rotate(720deg);opacity:0}}
 
 /* AVAILABLE BADGE */
 .nav-avail{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#059669;background:rgba(16,185,129,0.1);padding:4px 12px;border-radius:999px;letter-spacing:0.02em}
@@ -133,10 +160,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all 0.3s cubic-bezier(0.16,1,0.3,1)}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(15,23,42,0.1);border-color:rgba(224,93,54,0.15)}
 .pc-visual{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pc-visual.coral-bg{background:linear-gradient(135deg,#fef2ee,#fde8e0)}
-.pc-visual.teal-bg{background:linear-gradient(135deg,#ecfeff,#e0f7fa)}
-.pc-visual.purple-bg{background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
-.pc-visual.indigo-bg{background:linear-gradient(135deg,#f0fdfa,#e6fffa)}
+.pc-visual.coral-bg{background:linear-gradient(135deg,#ffe4d6,#ffd1be)}
+.pc-visual.teal-bg{background:linear-gradient(135deg,#d6eef8,#bde4f4)}
+.pc-visual.purple-bg{background:linear-gradient(135deg,#e8dff5,#ddd0f0)}
+.pc-visual.indigo-bg{background:linear-gradient(135deg,#d4f1ed,#bce8e2)}
 .app-mockup{width:100px;height:100px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 8px 32px rgba(0,0,0,0.1),0 2px 8px rgba(0,0,0,0.06);position:relative;z-index:2}
 .app-mockup.coral-app{background:linear-gradient(145deg,#e05d36,#c74e2b)}
 .app-mockup.teal-app{background:linear-gradient(145deg,#0ea5e9,#0284c7)}
@@ -324,9 +351,9 @@ footer{padding:28px;border-top:1px solid var(--border)}
       <a href="#skills">Skills</a>
       <a href="#contact" class="nav-cta">Get in touch</a>
       <div class="theme-pick" title="Pick a vibe">
-        <button style="background:#fafafa;box-shadow:inset 0 0 0 1px #ddd" onclick="setTheme('light')" class="active"></button>
-        <button style="background:#0f172a" onclick="setTheme('dark')"></button>
-        <button style="background:#ecfdf5" onclick="setTheme('mint')"></button>
+        <button style="background:linear-gradient(135deg,#c9e6ff,#f0f4ff);box-shadow:inset 0 0 0 1px #ccc" onclick="setTheme('light')" class="active" title="Sky"></button>
+        <button style="background:linear-gradient(135deg,#0f1b33,#16213e)" onclick="setTheme('dark')" title="Night"></button>
+        <button style="background:linear-gradient(135deg,#ffd9c4,#ff9e7a)" onclick="setTheme('sunset')" title="Sunset"></button>
       </div>
     </div>
     <button class="nav-mob" onclick="document.getElementById('mob').classList.add('open')">Menu</button>
@@ -342,9 +369,31 @@ footer{padding:28px;border-top:1px solid var(--border)}
   <a href="#contact" onclick="this.parentElement.classList.remove('open')">Contact</a>
 </div>
 
+<!-- FLOATING PARTICLES -->
+<div class="particles">
+  <div class="particle p1"></div>
+  <div class="particle p2"></div>
+  <div class="particle p3"></div>
+  <div class="particle p4"></div>
+  <div class="particle p5"></div>
+  <div class="particle p6"></div>
+</div>
+
 <!-- HERO -->
 <section class="hero">
-  <div class="wrap">
+  <div class="hero-sky">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="star s1"></div>
+    <div class="star s2"></div>
+    <div class="star s3"></div>
+    <div class="star s4"></div>
+    <div class="star s5"></div>
+    <div class="star s6"></div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:1">
     <div class="hero-label anim a1"><span class="dot"></span> Early Product Manager · Bay Area</div>
     <h1 class="anim a2">Most PMs hand off a spec. <em>I hand off a working product.</em></h1>
     <p class="hero-sub anim a3">Research, PRD, personas, prototype — I do all of it. Not because a PM needs to code, but because <strong>building it yourself</strong> is the fastest way to find what's wrong with your assumptions.</p>
