@@ -224,6 +224,42 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .contact-email:hover{letter-spacing:2px}
 .contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
+/* CAPABILITY CARDS (Lauren Thacker inspired) */
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){.cap-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cap-grid{grid-template-columns:1fr}}
+.cap-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;position:relative;overflow:hidden;cursor:default;transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.cap-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(15,23,42,0.1);border-color:var(--accent)}
+.cap-num{font-family:'Instrument Serif',serif;font-size:48px;color:var(--border);line-height:1;margin-bottom:16px;transition:color 0.3s}
+.cap-card:hover .cap-num{color:var(--accent)}
+.cap-card h4{font-size:16px;font-weight:700;margin-bottom:8px}
+.cap-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.cap-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.cap-tags span{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(224,93,54,0.06);color:var(--accent);font-weight:600}
+
+/* BENTO GRID (Sam Dickie inspired) */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:768px){.bento{grid-template-columns:repeat(2,1fr)}}
+.bento-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all 0.3s;position:relative;overflow:hidden}
+.bento-tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,0.06)}
+.bento-tile.span2{grid-column:span 2}
+.bento-icon{font-size:28px;margin-bottom:12px}
+.bento-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px}
+.bento-val{font-size:15px;font-weight:600;color:var(--fg);line-height:1.4}
+.bento-mini{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tool-pill{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-weight:500;transition:all 0.2s}
+.tool-pill:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TESTIMONIALS (Havana Nguyen inspired) */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){.test-grid{grid-template-columns:1fr}}
+.test-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;position:relative}
+.test-card::before{content:'"';font-family:'Instrument Serif',serif;font-size:64px;color:var(--accent);opacity:0.2;position:absolute;top:12px;left:20px;line-height:1}
+.test-quote{font-size:15px;line-height:1.65;color:var(--fg);margin-bottom:20px;position:relative;z-index:1;font-style:italic}
+.test-author{font-size:13px;font-weight:600;color:var(--fg)}
+.test-role{font-size:12px;color:var(--muted)}
+
 /* SHIP TIMELINE */
 .tl-wrap{position:relative;padding-left:48px}
 .tl-wrap::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--border)}
@@ -309,9 +345,9 @@ footer{padding:28px;border-top:1px solid var(--border)}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="hero-label anim a1"><span class="dot"></span> Open to PM & Product Engineer roles</div>
-    <h1 class="anim a2">I find the problem, write the PRD, and <em>build the prototype myself.</em></h1>
-    <p class="hero-sub anim a3">Most early PMs hand off a spec and wait. I hand off a <strong>working product</strong> — with the research, personas, and metrics baked in. That's what makes me different.</p>
+    <div class="hero-label anim a1"><span class="dot"></span> Early Product Manager · Bay Area</div>
+    <h1 class="anim a2">Most PMs hand off a spec. <em>I hand off a working product.</em></h1>
+    <p class="hero-sub anim a3">Research, PRD, personas, prototype — I do all of it. Not because a PM needs to code, but because <strong>building it yourself</strong> is the fastest way to find what's wrong with your assumptions.</p>
     <div class="hero-btns anim a4">
       <a href="#case-study" class="btn btn-primary">See how I work ↓</a>
       <a href="https://linkedin.com/in/kareenagandhi/" class="btn" target="_blank">LinkedIn ↗</a>
@@ -348,6 +384,53 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <div class="marquee-item"><span>◆</span> Cal State East Bay</div>
   </div>
 </div>
+
+<!-- CAPABILITIES (Lauren Thacker inspired) -->
+<section class="section-sm">
+  <div class="wrap">
+    <div class="label reveal">What I Do</div>
+    <div class="section-title reveal">I own the whole product loop.</div>
+    <div class="section-sub reveal">Hover to explore — this is what I bring to your team on day one.</div>
+    <div class="cap-grid">
+      <div class="cap-card reveal">
+        <div class="cap-num">01</div>
+        <h4>User Research</h4>
+        <p>Interviews, surveys, competitive analysis. I find the real problem before solutioning.</p>
+        <div class="cap-tags"><span>12+ interviews</span><span>Personas</span></div>
+      </div>
+      <div class="cap-card reveal r1">
+        <div class="cap-num">02</div>
+        <h4>Product Strategy</h4>
+        <p>PRDs, roadmaps, prioritization frameworks. I align eng, design, and stakeholders.</p>
+        <div class="cap-tags"><span>RICE</span><span>MoSCoW</span><span>Jira</span></div>
+      </div>
+      <div class="cap-card reveal r2">
+        <div class="cap-num">03</div>
+        <h4>Prototyping</h4>
+        <p>Working React apps, not wireframes. I build clickable prototypes you can test with real users.</p>
+        <div class="cap-tags"><span>React</span><span>HTML/CSS</span><span>Figma</span></div>
+      </div>
+      <div class="cap-card reveal r3">
+        <div class="cap-num">04</div>
+        <h4>Data & Analytics</h4>
+        <p>SQL, Python, dashboards. I define metrics, run experiments, and measure what shipped.</p>
+        <div class="cap-tags"><span>SQL</span><span>Python</span><span>A/B testing</span></div>
+      </div>
+      <div class="cap-card reveal r4">
+        <div class="cap-num">05</div>
+        <h4>Sprint Execution</h4>
+        <p>Daily standups, sprint planning, QA handoff. I keep the ship moving and unblock the team.</p>
+        <div class="cap-tags"><span>Agile</span><span>Scrum</span><span>Standups</span></div>
+      </div>
+      <div class="cap-card reveal r5">
+        <div class="cap-num">06</div>
+        <h4>Stakeholder Comms</h4>
+        <p>CEO presentations, roadmap reviews, cross-functional alignment. I translate product to business.</p>
+        <div class="cap-tags"><span>CEO decks</span><span>Alignment</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- FEATURED CASE STUDY -->
 <section id="case-study" class="section-sm">
@@ -812,22 +895,67 @@ footer{padding:28px;border-top:1px solid var(--border)}
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section class="section-sm" style="border-top:1px solid var(--border)">
+
+<!-- BENTO GRID (Sam Dickie inspired) -->
+<section class="section-sm" style="background:var(--bg)">
   <div class="wrap">
-    <div class="label reveal">Education</div>
-    <div style="display:grid;grid-template-columns:200px 1fr;gap:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden" class="reveal">
-      <div style="padding:28px 24px;border-right:1px solid var(--border)">
-        <div style="font-size:13px;font-weight:600;color:var(--accent)">Class of 2025</div>
-        <div style="font-family:'Instrument Serif',serif;font-size:18px;margin-top:4px">California State University, East Bay</div>
+    <div class="label reveal">Get to Know Me</div>
+    <div class="section-title reveal">Beyond the resume.</div>
+    <div class="bento reveal">
+      <div class="bento-tile span2">
+        <div class="bento-icon">🛠️</div>
+        <div class="bento-label">My Stack</div>
+        <div class="tool-row">
+          <span class="tool-pill">React</span>
+          <span class="tool-pill">Python</span>
+          <span class="tool-pill">SQL</span>
+          <span class="tool-pill">Figma</span>
+          <span class="tool-pill">Jira</span>
+          <span class="tool-pill">Git</span>
+          <span class="tool-pill">Google Analytics</span>
+          <span class="tool-pill">Notion</span>
+        </div>
       </div>
-      <div style="padding:28px 24px">
-        <p style="font-size:14px;color:#555;line-height:1.65;margin-bottom:8px">Bachelor's degree with coursework in data analytics, business strategy, and information systems. Applied product thinking through capstone projects and campus organizations.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="exp-tag">Data Analytics</span><span class="exp-tag">Business Strategy</span><span class="exp-tag">Information Systems</span><span class="exp-tag">Project Management</span></div>
+      <div class="bento-tile">
+        <div class="bento-icon">📍</div>
+        <div class="bento-label">Location</div>
+        <div class="bento-val">Bay Area, CA</div>
+        <div class="bento-mini">Open to remote & hybrid</div>
+      </div>
+      <div class="bento-tile">
+        <div class="bento-icon">🎯</div>
+        <div class="bento-label">Looking For</div>
+        <div class="bento-val">PM / Product Engineer</div>
+        <div class="bento-mini">Analyst roles too</div>
+      </div>
+      <div class="bento-tile">
+        <div class="bento-icon">📚</div>
+        <div class="bento-label">Currently Reading</div>
+        <div class="bento-val">Inspired</div>
+        <div class="bento-mini">by Marty Cagan</div>
+      </div>
+      <div class="bento-tile">
+        <div class="bento-icon">⚡</div>
+        <div class="bento-label">Fun Fact</div>
+        <div class="bento-val">I build what I wish existed</div>
+        <div class="bento-mini">4 prototypes and counting</div>
+      </div>
+      <div class="bento-tile">
+        <div class="bento-icon">🎓</div>
+        <div class="bento-label">Education</div>
+        <div class="bento-val">Cal State East Bay</div>
+        <div class="bento-mini">Class of 2025</div>
+      </div>
+      <div class="bento-tile">
+        <div class="bento-icon">💬</div>
+        <div class="bento-label">Ask Me About</div>
+        <div class="bento-val">Why Splitwise is broken</div>
+        <div class="bento-mini">I have opinions 😅</div>
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- SKILLS -->
 <section id="skills" class="section">
