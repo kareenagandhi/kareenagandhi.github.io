@@ -193,6 +193,38 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 28px;background
 .contact-email:hover{letter-spacing:2px}
 .contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
+/* SHIP TIMELINE */
+.tl-wrap{position:relative;padding-left:48px}
+.tl-wrap::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:32px;cursor:pointer}
+.tl-dot{position:absolute;left:-38px;top:8px;width:14px;height:14px;border-radius:50%;border:3px solid var(--border);background:var(--bg);transition:all 0.3s;z-index:2}
+.tl-item.active .tl-dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px rgba(224,93,54,0.15)}
+.tl-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;transition:background 0.2s}
+.tl-head:hover{background:rgba(15,23,42,0.03)}
+.tl-date{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);min-width:70px}
+.tl-name{font-family:'Instrument Serif',serif;font-size:20px;flex:1}
+.tl-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em}
+.tl-badge.shipped{background:rgba(16,185,129,0.1);color:#059669}
+.tl-badge.prototype{background:rgba(224,93,54,0.1);color:var(--accent)}
+.tl-badge.concept{background:rgba(139,92,246,0.1);color:#8b5cf6}
+.tl-expand{position:absolute;right:16px;top:16px;font-size:18px;color:var(--muted);transition:transform 0.3s}
+.tl-item.active .tl-expand{transform:rotate(45deg);color:var(--accent)}
+.tl-body{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.16,1,0.3,1),opacity 0.4s;opacity:0;padding:0 16px}
+.tl-item.active .tl-body{max-height:600px;opacity:1;padding:0 16px 16px}
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:600px){.tl-grid{grid-template-columns:1fr}}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.tl-card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:6px}
+.tl-card-val{font-size:14px;line-height:1.6;color:#444}
+.tl-screenshot{width:100%;border-radius:12px;border:1px solid var(--border);margin-top:12px;background:var(--surface);overflow:hidden}
+.tl-screenshot-inner{padding:20px;display:flex;align-items:center;justify-content:center;gap:16px}
+.tl-mini-phone{width:80px;height:150px;border-radius:14px;background:#fff;border:2px solid #e5e7eb;position:relative;overflow:hidden;flex-shrink:0}
+.tl-mini-status{height:12px;display:flex;align-items:center;justify-content:center;font-size:5px;font-weight:700;color:#fff}
+.tl-mini-body{padding:6px}
+.tl-mini-row{height:3px;border-radius:1px;background:#f3f4f6;margin-bottom:3px}
+.tl-mini-btn{height:10px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:4px;font-weight:700;color:#fff;margin-top:6px}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.6;text-align:center;max-width:200px}
+
 /* FOOTER */
 footer{padding:28px;border-top:1px solid var(--border)}
 .footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
@@ -219,6 +251,7 @@ footer{padding:28px;border-top:1px solid var(--border)}
     <a href="#" class="nav-name">Kareena Gandhi</a>
     <div class="nav-links">
       <a href="#case-study">Work</a>
+      <a href="#shipped">Build Log</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -230,6 +263,7 @@ footer{padding:28px;border-top:1px solid var(--border)}
 <div id="mob" class="mob-overlay">
   <button class="mob-x" onclick="this.parentElement.classList.remove('open')">Close</button>
   <a href="#case-study" onclick="this.parentElement.classList.remove('open')">Work</a>
+  <a href="#shipped" onclick="this.parentElement.classList.remove('open')">Build Log</a>
   <a href="#experience" onclick="this.parentElement.classList.remove('open')">Experience</a>
   <a href="#about" onclick="this.parentElement.classList.remove('open')">About</a>
   <a href="#skills" onclick="this.parentElement.classList.remove('open')">Skills</a>
@@ -515,6 +549,145 @@ footer{padding:28px;border-top:1px solid var(--border)}
   </div>
 </section>
 
+<!-- SHIP TIMELINE -->
+<section id="shipped" class="section" style="background:var(--bg)">
+  <div class="wrap">
+    <div class="label reveal">Build Log</div>
+    <div class="section-title reveal">What I've shipped — and what I learned shipping it.</div>
+    <div class="section-sub reveal">Click any item to expand. Each one started with a real problem I observed.</div>
+
+    <div class="tl-wrap reveal">
+
+      <div class="tl-item active" onclick="toggleTl(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div class="tl-date">2026</div>
+          <div class="tl-name">Marketeq — Earnings & Payouts</div>
+          <div class="tl-badge shipped">Shipped</div>
+          <div class="tl-expand">+</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-screenshot">
+            <div class="tl-screenshot-inner">
+              <div class="tl-mini-phone"><div class="tl-mini-status" style="background:#0f172a">Marketeq</div><div class="tl-mini-body"><div class="tl-mini-row" style="width:60%"></div><div style="font-size:14px;font-weight:800;color:#0f172a;margin:4px 0">$4,200</div><div class="tl-mini-row"></div><div class="tl-mini-row" style="width:70%"></div><div class="tl-mini-btn" style="background:#0f172a">Withdraw</div></div></div>
+              <div class="tl-desc">Real-time earnings dashboard with fraud controls, serving contractors in 30+ countries</div>
+            </div>
+          </div>
+          <div class="tl-grid">
+            <div class="tl-card"><div class="tl-card-label">🎯 Goal</div><div class="tl-card-val">Give contractors real-time visibility into earnings and payout status to reduce churn</div></div>
+            <div class="tl-card"><div class="tl-card-label">📊 Result</div><div class="tl-card-val">Shipped 5 epics, presented directly to CEO, reduced payout support tickets by 40%</div></div>
+            <div class="tl-card"><div class="tl-card-label">🧗 Challenge</div><div class="tl-card-val">Multi-currency settlement across 30+ countries with fraud detection requirements</div></div>
+            <div class="tl-card"><div class="tl-card-label">💡 Learned</div><div class="tl-card-val">Ship the ugly version first. Contractors needed transparency more than polish.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" onclick="toggleTl(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div class="tl-date">2026</div>
+          <div class="tl-name">ApplyBright — AI Career Coach</div>
+          <div class="tl-badge prototype">Prototype</div>
+          <div class="tl-expand">+</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-screenshot">
+            <div class="tl-screenshot-inner">
+              <div class="tl-mini-phone"><div class="tl-mini-status" style="background:#0d9488">ApplyBright</div><div class="tl-mini-body"><div style="font-size:5px;color:#666;margin-bottom:3px">Your match score</div><div style="font-size:12px;font-weight:800;color:#0d9488">78%</div><div class="tl-mini-row"></div><div class="tl-mini-btn" style="background:#0d9488">Improve</div></div></div>
+              <div class="tl-desc">AI-powered resume analyzer that tells new grads exactly what's wrong and how to fix it</div>
+            </div>
+          </div>
+          <div class="tl-grid">
+            <div class="tl-card"><div class="tl-card-label">🎯 Goal</div><div class="tl-card-val">Help new grads stop spray-and-praying — give them actionable, role-specific resume feedback</div></div>
+            <div class="tl-card"><div class="tl-card-label">📊 Result</div><div class="tl-card-val">Full prototype with AI scoring engine, role matching, and iterative improvement flow</div></div>
+            <div class="tl-card"><div class="tl-card-label">🧗 Challenge</div><div class="tl-card-val">Making AI feedback specific enough to be useful, not generic "add more keywords"</div></div>
+            <div class="tl-card"><div class="tl-card-label">💡 Learned</div><div class="tl-card-val">Users don't want a score — they want the next thing to do. Lead with actions, not metrics.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" onclick="toggleTl(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div class="tl-date">2026</div>
+          <div class="tl-name">ChipIn — Group Trip Wallet</div>
+          <div class="tl-badge prototype">Prototype</div>
+          <div class="tl-expand">+</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-screenshot">
+            <div class="tl-screenshot-inner">
+              <div class="tl-mini-phone"><div class="tl-mini-status" style="background:#0d9488">ChipIn</div><div class="tl-mini-body"><div style="font-size:5px;color:#666;margin-bottom:2px">Trip Pool</div><div style="font-size:12px;font-weight:800;color:#0d9488">$1,250</div><div class="tl-mini-row" style="width:80%"></div><div class="tl-mini-btn" style="background:#0d9488">Pay</div></div></div>
+              <div class="tl-desc">Pre-funded group wallet so friends stop chasing each other for money after trips</div>
+            </div>
+          </div>
+          <div class="tl-grid">
+            <div class="tl-card"><div class="tl-card-label">🎯 Goal</div><div class="tl-card-val">Eliminate post-trip "you owe me" awkwardness with a shared pool funded before you go</div></div>
+            <div class="tl-card"><div class="tl-card-label">📊 Result</div><div class="tl-card-val">Full PRD + personas + clickable prototype with payment gateway integration</div></div>
+            <div class="tl-card"><div class="tl-card-label">🧗 Challenge</div><div class="tl-card-val">Handling trust without storing bank details — solved with one-time payment gateways</div></div>
+            <div class="tl-card"><div class="tl-card-label">💡 Learned</div><div class="tl-card-val">The hard problem isn't payments — it's getting 5 friends to commit money upfront.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" onclick="toggleTl(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div class="tl-date">2026</div>
+          <div class="tl-name">ZipBasket — 15-Min Grocery Delivery</div>
+          <div class="tl-badge concept">Concept</div>
+          <div class="tl-expand">+</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-grid">
+            <div class="tl-card"><div class="tl-card-label">🎯 Goal</div><div class="tl-card-val">Rethink quick-commerce: smaller baskets, faster delivery, neighborhood-first approach</div></div>
+            <div class="tl-card"><div class="tl-card-label">📊 Result</div><div class="tl-card-val">Product teardown + concept design with cart optimization and dark store routing</div></div>
+            <div class="tl-card"><div class="tl-card-label">🧗 Challenge</div><div class="tl-card-val">Unit economics — how to make 15-min delivery profitable at $12 average order</div></div>
+            <div class="tl-card"><div class="tl-card-label">💡 Learned</div><div class="tl-card-val">Speed is table stakes. The real moat is knowing what your zip code orders at 6pm.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" onclick="toggleTl(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div class="tl-date">2026</div>
+          <div class="tl-name">ClearLedger — Finance Dashboard</div>
+          <div class="tl-badge concept">Concept</div>
+          <div class="tl-expand">+</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-grid">
+            <div class="tl-card"><div class="tl-card-label">🎯 Goal</div><div class="tl-card-val">Personal finance dashboard that shows "am I on track?" not just transaction history</div></div>
+            <div class="tl-card"><div class="tl-card-label">📊 Result</div><div class="tl-card-val">Concept with AI-powered spending insights and goal-based progress tracking</div></div>
+            <div class="tl-card"><div class="tl-card-label">🧗 Challenge</div><div class="tl-card-val">Competing with Mint/YNAB — differentiating on "forward-looking" vs "backward-looking"</div></div>
+            <div class="tl-card"><div class="tl-card-label">💡 Learned</div><div class="tl-card-val">People don't want to budget. They want to know if they can afford the trip in March.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item" onclick="toggleTl(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-head">
+          <div class="tl-date">2026</div>
+          <div class="tl-name">VitalMind — Wellness Check-In</div>
+          <div class="tl-badge concept">Concept</div>
+          <div class="tl-expand">+</div>
+        </div>
+        <div class="tl-body">
+          <div class="tl-grid">
+            <div class="tl-card"><div class="tl-card-label">🎯 Goal</div><div class="tl-card-val">Replace journal-fatigue with 10-second emoji check-ins that surface patterns over time</div></div>
+            <div class="tl-card"><div class="tl-card-label">📊 Result</div><div class="tl-card-val">Concept with streak mechanics, weekly mood heatmaps, and contextual nudges</div></div>
+            <div class="tl-card"><div class="tl-card-label">🧗 Challenge</div><div class="tl-card-val">Retention — most wellness apps lose 80% of users in week 2. How do you keep it light?</div></div>
+            <div class="tl-card"><div class="tl-card-label">💡 Learned</div><div class="tl-card-val">The lightest possible input wins. If it takes more than a tap, people skip it.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- EXPERIENCE -->
 <section id="experience" class="section section-alt">
   <div class="wrap">
@@ -685,6 +858,9 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 // Counters
 const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.count);if(!t)return;let c=0;const run=()=>{c++;el.textContent=c;if(c<t)requestAnimationFrame(run)};run();cObs.unobserve(el)}})},{threshold:0.5});
 document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+// Timeline toggle
+function toggleTl(el){el.classList.toggle('active')}
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
